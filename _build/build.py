@@ -1,0 +1,448 @@
+"""Builds index.html (EN) and ar.html (AR) from one template.
+Run:  python _build/build.py      (from the project folder)
+"""
+import json, re, pathlib
+from urllib.parse import quote
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+B = ROOT / '_build'
+CSS = (B / 'styles.css').read_text(encoding='utf-8')
+JS = (B / 'app.js').read_text(encoding='utf-8')
+POSTS = (B / 'posts.js').read_text(encoding='utf-8')
+D = 'https://othman-altamimi.com'
+PHONE, EMAIL = '966541741760', 'othmanaltamimi77@gmail.com'
+LI = 'https://www.linkedin.com/in/othman-altamimi-1358871b8/'
+
+# ---------------------------------------------------------------- icons (Lucide)
+ICONS = {
+ 'award': '<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',
+ 'target': '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+ 'rocket': '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+ 'briefcase': '<rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+ 'lightbulb': '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+ 'message-circle': '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+ 'calendar': '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ 'map-pin': '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+ 'trending-up': '<path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/>',
+ 'users': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+ 'layers': '<path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+ 'network': '<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>',
+ 'link': '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+ 'megaphone': '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+ 'bar-chart-3': '<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+ 'search': '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+ 'calculator': '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/>',
+ 'clock': '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ 'graduation-cap': '<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
+ 'globe': '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+ 'pen-line': '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+ 'plane': '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+ 'mail': '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+ 'phone': '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+ 'linkedin': '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',
+ 'check': '<path d="M20 6 9 17l-5-5"/>',
+ 'arrow-up-right': '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+ 'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+ 'arrow-left': '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+ 'arrow-up': '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
+ 'send': '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+ 'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+ 'menu': '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
+ 'book-open': '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+}
+SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + ''.join(
+    f'<symbol id="i-{k}" viewBox="0 0 24 24">{v}</symbol>' for k, v in ICONS.items()) + '</defs></svg>'
+
+def ic(name, cls=''):
+    assert name in ICONS, name
+    return f'<svg class="i{(" " + cls) if cls else ""}" aria-hidden="true"><use href="#i-{name}"/></svg>'
+
+def tile(name, size='t40', tone=''):
+    return f'<span class="tile {size} {tone}">{ic(name)}</span>'
+
+# ---------------------------------------------------------------- content
+EN = dict(
+ lang='en', dir='ltr', file='index.html', other='ar.html', other_lang='ar', other_label='العربية', self_url=D + '/',
+ title='Othman Altamimi | Business Development &amp; Franchise',
+ desc='Othman Altamimi — business development &amp; franchise consultant in Riyadh. Helps brands scale across Saudi Arabia through franchising and B2B distribution. Built a business from 0 to 350+ points of sale in Saudi Arabia, plus 22+ across the GCC.',
+ og_desc='I help brands scale across Saudi Arabia through franchising and B2B distribution — with the numbers investors trust.',
+ locale='en_US', skip='Skip to content', menu='Menu', close='Close',
+ nav=[('results', 'award', 'Results'), ('services', 'target', 'Services'), ('process', 'rocket', 'Process'),
+      ('experience', 'briefcase', 'Experience'), ('insights', 'lightbulb', 'Insights'), ('contact', 'message-circle', 'Contact')],
+ sig_alt='Othman Altamimi', eyebrow='Riyadh · Business Development &amp; Franchise',
+ h1='Scale your brand across Saudi Arabia <em>by the numbers.</em>',
+ pillars=[('layers', 'Franchising'), ('link', 'B2B distribution'), ('bar-chart-3', 'Investor-grade numbers')],
+ cta='Book a consultation', wa_text="Hi Othman, I'd like to book a consultation.",
+ chips=[('map-pin', '350+', 'POS in KSA · 22+ in GCC'), ('trending-up', '+22%', 'year one'), ('graduation-cap', 'MBA · 2025', '9+ yrs in KSA')],
+ portrait_alt='Othman Altamimi', logos='Brands &amp; companies I’ve worked with',
+ res_h2='Growth you can measure',
+ results=[('map-pin', '350+', 'From zero to nationwide', 'Retail network built since Nov 2024'),
+          ('trending-up', '+22%', 'Year-one growth', 'Company-wide performance'),
+          ('users', '25+', 'A team from zero', 'Strategy, structure and KPIs'),
+          ('layers', '10+', 'Franchises in year one', 'Onboarding, ops and brand standards'),
+          ('globe', '22+', 'Across the GCC', 'Points of sale in Gulf markets')],
+ nf_lead='Every move is tested against', nf=['Revenue', 'Gross margin', 'EBITDA', 'Cash flow', 'Payback', 'ROIC'],
+ svc_h2='How I help you grow',
+ aud=[('layers', 'Brand owners ready to franchise'), ('bar-chart-3', 'Investors evaluating a franchise'), ('link', 'Companies scaling via distributors')],
+ discuss='Discuss your case',
+ services=[('target', 'Business development strategy', 'Growth plans with measurable targets'),
+           ('network', 'Building a BD department', 'Structure, hiring, KPIs and reporting'),
+           ('link', 'B2B partnerships &amp; distribution', 'Distributors, dealers, corporate clients'),
+           ('layers', 'Franchise development', 'Onboarding, operations, brand standards'),
+           ('megaphone', 'Marketing strategy &amp; campaigns', 'Positioning, digital and on-ground'),
+           ('bar-chart-3', 'Sales systems &amp; CRM', 'Pipelines, forecasting, tracking')],
+ proc_h2='How I work',
+ formats=[('clock', 'Strategy session'), ('briefcase', 'Project-based'), ('users', 'Ongoing advisory')],
+ step_lbl='Step',
+ steps=[('search', 'Diagnose', 'Market, model, current numbers'),
+        ('calculator', 'Plan in numbers', 'Targets, unit economics, payback'),
+        ('rocket', 'Execute &amp; track', 'Partners, team, KPIs, monthly review')],
+ exp_h2='From content to leading growth',
+ creds=[('graduation-cap', 'MBA', 'Class of 2025'), ('award', 'B.Sc. IT', 'Arab Open University'),
+        ('award', 'Google', 'Digital Marketing')],
+ roles=[('rocket', 'Nov 2024 — Now', 'BD &amp; Franchise Brand Manager', 'Best Shield · Riyadh', 'bestshield', True),
+        ('link', '2022 — 2024', 'Business Development Manager', 'Alshareef &amp; Associates · Basar Investment · Joria', 'alshareef-partners', False),
+        ('megaphone', '2019 — 2021', 'Marketing Manager', 'KivaHan Coffee', 'kivahan', False),
+        ('target', '2017 — 2019', 'Marketing Specialist', 'Hroofy Agency', '', False),
+        ('pen-line', '2016 — 2017', 'Creative Writer &amp; Marketer', 'EKKAH Production', '', False)],
+ minis=[('350+', 'POS'), ('+22%', 'Growth'), ('25+', 'Team'), ('10+', 'Franchises')],
+ ins_h2='Insights', followers='<span class="num">1,740+</span> followers', follow='Follow', prev='Previous', next='Next',
+ reader_title='Othman Altamimi · LinkedIn',
+ ct_h2='Let’s talk numbers.',
+ chans=[('message-circle', 'WhatsApp', 'Fastest reply', 'wa', True), ('mail', 'Email', EMAIL, 'mail', False),
+        ('phone', 'Call', '+966 541 741 760', 'tel', False), ('linkedin', 'LinkedIn', 'Othman Altamimi', 'li', False)],
+ note='Quick note', f_name='Name', f_company='Company', f_topic='Topic', f_msg='Message (optional)',
+ topics=[('layers', 'Franchise'), ('target', 'BD strategy'), ('network', 'BD team'), ('link', 'B2B'), ('megaphone', 'Marketing'), ('bar-chart-3', 'CRM')],
+ submit='Continue in WhatsApp',
+ foot='© 2026 Othman Altamimi · Riyadh', top='Back to top', fab='Chat on WhatsApp', call='Call',
+ txt=dict(read='Read', onLinkedIn='Open on LinkedIn', waHi="Hi Othman, I'd like to book a consultation.", waName='Name', waCompany='Company', waTopic='Topic',
+          filters=[['all', 'All'], ['series', '✈️ مطور أعمال في إجازة'], ['franchise', 'Franchise'], ['finance', 'Finance'], ['growth', 'Growth &amp; Leadership'], ['bestshield', 'Best Shield']]),
+ view_li='View on LinkedIn',
+)
+
+AR = dict(
+ lang='ar', dir='rtl', file='ar.html', other='./', other_lang='en', other_label='English', self_url=D + '/ar.html',
+ title='عثمان التميمي | تطوير الأعمال والامتياز التجاري',
+ desc='عثمان التميمي — مستشار تطوير أعمال وامتياز تجاري في الرياض. يساعد العلامات التجارية على التوسع في المملكة عبر الامتياز التجاري والتوزيع بين الشركات. بنى نشاطًا تجاريًا من الصفر إلى أكثر من 350 نقطة بيع في المملكة وأكثر من 22 نقطة في دول الخليج.',
+ og_desc='أساعد العلامات التجارية على التوسع في المملكة عبر الامتياز التجاري والتوزيع — بأرقام يثق بها المستثمرون.',
+ locale='ar_SA', skip='انتقل إلى المحتوى', menu='القائمة', close='إغلاق',
+ nav=[('results', 'award', 'الإنجازات'), ('services', 'target', 'الخدمات'), ('process', 'rocket', 'المنهجية'),
+      ('experience', 'briefcase', 'الخبرات'), ('insights', 'lightbulb', 'رؤى'), ('contact', 'message-circle', 'تواصل')],
+ sig_alt='عثمان التميمي', eyebrow='الرياض · تطوير الأعمال والامتياز التجاري',
+ h1='أساعد علامتك التجارية على التوسع في المملكة <em>بلغة الأرقام.</em>',
+ pillars=[('layers', 'الامتياز التجاري'), ('link', 'التوزيع بين الشركات'), ('bar-chart-3', 'أرقام بمعايير المستثمرين')],
+ cta='احجز استشارة', wa_text='مرحبًا عثمان، أرغب بحجز استشارة.',
+ chips=[('map-pin', '350+', 'نقطة بيع · وأكثر من 22 في الخليج'), ('trending-up', '+22%', 'في السنة الأولى'), ('graduation-cap', 'MBA · 2025', '+9 سنوات في المملكة')],
+ portrait_alt='عثمان التميمي', logos='علامات وشركات عملت معها',
+ res_h2='نمو يُقاس',
+ results=[('map-pin', '350+', 'من الصفر إلى كل المملكة', 'شبكة بيع بُنيت منذ نوفمبر 2024'),
+          ('trending-up', '+22%', 'نمو السنة الأولى', 'في الأداء العام للشركة'),
+          ('users', '25+', 'فريق من الصفر', 'استراتيجية وهيكل ومؤشرات أداء'),
+          ('layers', '10+', 'فروع امتياز في السنة الأولى', 'تأهيل الشركاء والتشغيل ومعايير العلامة'),
+          ('globe', '22+', 'في دول الخليج', 'نقطة بيع في أسواق الخليج')],
+ nf_lead='كل خطوة تُختبر بـ', nf=['الإيرادات', 'هامش الربح', 'EBITDA', 'التدفق النقدي', 'فترة الاسترداد', 'ROIC'],
+ svc_h2='كيف أساعدك على النمو',
+ aud=[('layers', 'أصحاب العلامات الجاهزة للامتياز'), ('bar-chart-3', 'مستثمرون يقيّمون فرصة امتياز'), ('link', 'شركات تتوسع عبر الموزعين')],
+ discuss='ناقش حالتك',
+ services=[('target', 'استراتيجية تطوير الأعمال', 'خطط نمو بأهداف قابلة للقياس'),
+           ('network', 'تأسيس إدارة تطوير الأعمال', 'الهيكل والتوظيف والمؤشرات والتقارير'),
+           ('link', 'الشراكات وقنوات التوزيع', 'الموزعون والوكلاء وعملاء الشركات'),
+           ('layers', 'تطوير الامتياز التجاري', 'تأهيل الشركاء والتشغيل ومعايير العلامة'),
+           ('megaphone', 'استراتيجية التسويق والحملات', 'التموضع والحملات الرقمية والميدانية'),
+           ('bar-chart-3', 'أنظمة المبيعات وCRM', 'خطوط البيع والتوقعات وقياس الأداء')],
+ proc_h2='منهجية العمل',
+ formats=[('clock', 'جلسة استراتيجية'), ('briefcase', 'مشروع محدد'), ('users', 'استشارات مستمرة')],
+ step_lbl='الخطوة',
+ steps=[('search', 'التشخيص', 'السوق ونموذج العمل والأرقام الحالية'),
+        ('calculator', 'خطة بالأرقام', 'الأهداف واقتصاديات الوحدة وفترة الاسترداد'),
+        ('rocket', 'التنفيذ والمتابعة', 'الشركاء والفريق والمؤشرات ومراجعة شهرية')],
+ exp_h2='من صناعة المحتوى إلى قيادة النمو',
+ creds=[('graduation-cap', 'ماجستير إدارة الأعمال', 'دفعة 2025'), ('award', 'بكالوريوس تقنية المعلومات', 'الجامعة العربية المفتوحة'),
+        ('award', 'Google', 'التسويق الرقمي')],
+ roles=[('rocket', 'نوفمبر 2024 — الآن', 'مدير تطوير الأعمال والامتياز التجاري', 'بست شيلد · الرياض', 'bestshield', True),
+        ('link', '2022 — 2024', 'مدير تطوير الأعمال', 'الشريف وشركاه · بصر للاستثمار · جوريا', 'alshareef-partners', False),
+        ('megaphone', '2019 — 2021', 'مدير التسويق', 'KivaHan Coffee', 'kivahan', False),
+        ('target', '2017 — 2019', 'أخصائي تسويق', 'وكالة حروفي', '', False),
+        ('pen-line', '2016 — 2017', 'كاتب إبداعي ومسوّق', 'عكّة للإنتاج', '', False)],
+ minis=[('350+', 'نقطة بيع'), ('+22%', 'نمو'), ('25+', 'فريق'), ('10+', 'فروع امتياز')],
+ ins_h2='رؤى', followers='<span class="num">1,740+</span> متابع', follow='تابِع', prev='السابق', next='التالي',
+ reader_title='عثمان التميمي · لينكدإن',
+ ct_h2='لنتحدث بالأرقام.',
+ chans=[('message-circle', 'واتساب', 'أسرع رد', 'wa', True), ('mail', 'البريد', EMAIL, 'mail', False),
+        ('phone', 'اتصال', '+966 541 741 760', 'tel', False), ('linkedin', 'لينكدإن', 'عثمان التميمي', 'li', False)],
+ note='رسالة سريعة', f_name='الاسم', f_company='الشركة', f_topic='الموضوع', f_msg='رسالتك (اختياري)',
+ topics=[('layers', 'الامتياز'), ('target', 'استراتيجية النمو'), ('network', 'فريق التطوير'), ('link', 'شراكات B2B'), ('megaphone', 'التسويق'), ('bar-chart-3', 'CRM والمبيعات')],
+ submit='أكمل في واتساب',
+ foot='© 2026 عثمان التميمي · الرياض', top='العودة للأعلى', fab='تواصل عبر واتساب', call='اتصال',
+ txt=dict(read='اقرأ', onLinkedIn='افتح على لينكدإن', waHi='مرحبًا عثمان، أرغب بحجز استشارة.', waName='الاسم', waCompany='الشركة', waTopic='الموضوع',
+          filters=[['all', 'الكل'], ['series', '✈️ مطور أعمال في إجازة'], ['franchise', 'الامتياز التجاري'], ['finance', 'المالية'], ['growth', 'النمو والقيادة'], ['bestshield', 'بست شيلد']]),
+ view_li='عرض على لينكدإن',
+)
+
+LOGOS = [('bestshield', ''), ('tamakun', ''), ('shabah', ''), ('alshareef-partners', 'sq'), ('alarabi', 'sq'), ('kivahan', 'sq'), ('joria', 'sq')]
+LOGO_ALT = {'bestshield': 'Best Shield', 'tamakun': 'Tamakun', 'shabah': 'Shabah', 'alshareef-partners': 'Alshareef &amp; Partners',
+            'alarabi': 'Alarabi', 'kivahan': 'KivaHan Coffee', 'joria': 'Joria'}
+
+
+def stat(v):
+    return ic('check') if v == '__check__' else f'<span class="num">{v}</span>'
+
+
+def page(L):
+    wa = f'https://wa.me/{PHONE}?text={quote(L["wa_text"])}'
+    links = {'wa': wa, 'mail': f'mailto:{EMAIL}', 'tel': f'tel:+{PHONE}', 'li': LI}
+    flip = 'flip'
+
+    nav = ''.join(f'<a class="pill" data-nav href="#{k}">{ic(i)}<span>{t}</span></a>' for k, i, t in L['nav'])
+    sheet = ''.join(f'<a href="#{k}">{ic(i)}{t}</a>' for k, i, t in L['nav'])
+    pillars = ''.join(f'<li>{tile(i, "t32", "acc")}{t}</li>' for i, t in L['pillars'])
+    c = L['chips']
+    chips = (f'<div class="fchip c1 fl">{tile(c[0][0], "t38")}<div><b class="num">{c[0][1]}</b><small>{c[0][2]}</small></div></div>'
+             f'<div class="fchip c2 fl2">{tile(c[1][0], "t38")}<div><b class="num">{c[1][1]}</b><small>{c[1][2]}</small></div></div>'
+             f'<div class="fchip c3 fl">{tile(c[2][0], "t38")}<div><b>{c[2][1]}</b><small>{c[2][2]}</small></div></div>')
+    logo_imgs = ''.join(f'<img class="{cl}" src="assets/logos/{n}.png" alt="{LOGO_ALT[n]}">' for n, cl in LOGOS)
+    logo_dup = ''.join(f'<img class="{cl}" src="assets/logos/{n}.png" alt="" aria-hidden="true">' for n, cl in LOGOS)
+
+    slides = ''.join(
+        f'<div class="slide">{tile(i, "t64", "acc")}<div><div class="big num">{stat(s)}</div><p>{t}</p></div></div>'
+        for i, s, t, _ in L['results'])
+    rsteps = ''.join(
+        f'<div class="rstep" data-res="{n}">{tile(i, "t52")}<div class="st">{stat(s)}</div><h3>{t}</h3><p>{sub}</p></div>'
+        for n, (i, s, t, sub) in enumerate(L['results']))
+    nf = ''.join(f'<span>{ic("check")}{x}</span>' for x in L['nf'])
+
+    aud = ''.join(f'<div class="aud lift">{tile(i, "t38")}{t}</div>' for i, t in L['aud'])
+    cards = ''.join(
+        f'<article class="scard {"dk" if n % 2 == 0 else "lt"}" style="--n:{n}">'
+        f'<div class="scard-top">{tile(i, "t68")}<span class="ghost num">0{n + 1}</span></div>'
+        f'<div><h3>{t}</h3><p>{line}</p></div></article>'
+        for n, (i, t, line) in enumerate(L['services']))
+
+    fmts = ''.join(f'<span>{ic(i)}{t}</span>' for i, t in L['formats'])
+    steps = ''.join(
+        f'<div class="step rv"><div class="circle">{ic(i)}</div><span class="lab">{L["step_lbl"]} <span class="num">0{n + 1}</span></span>'
+        f'<h3>{t}</h3><p>{line}</p></div>'
+        for n, (i, t, line) in enumerate(L['steps']))
+
+    creds = ''.join(f'<div class="cred lift">{ic(i)}<b>{t}</b><span>{s}</span></div>' for i, t, s in L['creds'])
+    minis = ''.join(f'<div><b class="num">{stat(v) if v == "__check__" else v}</b><span>{l}</span></div>' for v, l in L['minis'])
+    roles = ''
+    for i, when, role, org, logo, now in L['roles']:
+        lg = ''
+        if logo:
+            sq = '' if logo == 'bestshield' else ' sq'
+            lg = f'<img class="rlogo{sq}" src="assets/logos/{logo}.png" alt="{LOGO_ALT[logo]}">'
+        roles += (f'<li class="role rv{" now" if now else ""}"><span class="dot">{ic(i)}</span><div class="rcard">'
+                  f'<div class="rtop"><div><span class="date">{when}</span><h3>{role}</h3><h4>{org}</h4></div>{lg}</div>'
+                  f'{f"<div class=minis>{minis}</div>" if now else ""}</div></li>')
+
+    socials = ''.join(
+        f'<a class="iconbtn" href="{links[k]}"{" target=_blank rel=noopener" if k in ("wa", "li") else ""} aria-label="{t}" title="{t}">{ic(i)}</a>'
+        for i, t, s, k, pri in L['chans'])
+    chans = ''.join(
+        f'<a class="chan lift{" pri" if pri else ""}" href="{links[k]}"{" target=_blank rel=noopener" if k in ("wa", "li") else ""}>'
+        f'{tile(i, "t48")}<div><b>{t}</b><span{" dir=ltr" if k in ("tel", "mail") else ""}>{s}</span></div></a>'
+        for i, t, s, k, pri in L['chans'])
+    topics = ''.join(
+        f'<button type="button" class="topic" data-topic="{t}" aria-pressed="{"true" if n == 0 else "false"}">{ic(i)}{t}</button>'
+        for n, (i, t) in enumerate(L['topics']))
+
+    ld = {"@context": "https://schema.org", "@type": "Person", "name": "Othman Altamimi", "alternateName": "عثمان التميمي",
+          "url": D + "/", "image": D + "/assets/othman.png", "jobTitle": "Business Development & Franchise Brand Manager",
+          "worksFor": {"@type": "Organization", "name": "Best Shield"},
+          "address": {"@type": "PostalAddress", "addressLocality": "Riyadh", "addressCountry": "SA"},
+          "email": "mailto:" + EMAIL, "sameAs": [LI],
+          "alumniOf": ["Entrepreneurship & Business University", "Arab Open University"],
+          "knowsAbout": ["Business Development", "Franchising", "B2B Partnerships", "Market Expansion", "Marketing Strategy", "CRM"]}
+
+    return f'''<!doctype html>
+<html lang="{L["lang"]}" dir="{L["dir"]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{L["title"]}</title>
+<meta name="description" content="{L["desc"]}">
+<meta property="og:title" content="{L["title"]}">
+<meta property="og:description" content="{L["og_desc"]}">
+<meta property="og:locale" content="{L["locale"]}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{L["self_url"]}">
+<meta property="og:image" content="{D}/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{D}/assets/og-image.jpg">
+<meta name="theme-color" content="#0e4c50">
+<link rel="canonical" href="{L["self_url"]}">
+<link rel="alternate" hreflang="en" href="{D}/">
+<link rel="alternate" hreflang="ar" href="{D}/ar.html">
+<link rel="alternate" hreflang="x-default" href="{D}/">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<style>
+{CSS}
+</style>
+</head>
+<body>
+{SPRITE}
+<a class="skip" href="#main">{L["skip"]}</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="{L["sig_alt"]}"><img src="assets/signature-white.png" alt="{L["sig_alt"]}"></a>
+    <nav class="pills" aria-label="{L["menu"]}">{nav}</nav>
+    <div class="nav-end">
+      <a class="iconbtn" href="{L["other"]}" hreflang="{L["other_lang"]}" lang="{L["other_lang"]}" aria-label="{L["other_label"]}" title="{L["other_label"]}">{ic("globe")}</a>
+      <button class="iconbtn burger" id="burger" type="button" aria-label="{L["menu"]}" aria-expanded="false" aria-controls="sheet">{ic("menu")}</button>
+    </div>
+  </div>
+  <span class="prog" aria-hidden="true"></span>
+</header>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-top"><img src="assets/signature-white.png" alt=""><button class="iconbtn" id="sheetClose" type="button" aria-label="{L["close"]}">{ic("x")}</button></div>
+  <nav aria-label="{L["menu"]}">{sheet}</nav>
+</div>
+
+<main id="main">
+<section class="hero" id="top" data-sec="top">
+  <span class="sentinel" data-top></span>
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <div class="sig in"><video id="heroSig" src="assets/signature.mp4" muted playsinline preload="auto" aria-hidden="true"></video><img src="assets/signature-white.png" alt="{L["sig_alt"]}"></div>
+      <h1 class="in d1">{L["h1"]}</h1>
+      <ul class="pillars in d2">{pillars}</ul>
+      <a class="btn cta lg pulse in d3" id="heroCta" href="{wa}" target="_blank" rel="noopener">{ic("message-circle")}{L["cta"]}</a>
+    </div>
+    <div class="hero-vis in d2" aria-hidden="false">
+      <div class="panel"></div><span class="ring" aria-hidden="true"></span>
+      <img class="portrait" src="assets/othman.png" alt="{L["portrait_alt"]}" width="487" height="647">
+      {chips}
+    </div>
+  </div>
+  <div class="logos">
+    <span class="lab">{L["logos"]}</span>
+    <div class="marq"><div class="grp">{logo_imgs}{logo_dup}{logo_dup}</div><div class="grp" aria-hidden="true">{logo_dup}{logo_dup}{logo_dup}</div></div>
+  </div>
+</section>
+
+<section id="results" data-sec="results">
+  <div class="wrap">
+    <div class="sec-head rv">{tile("award", "t48", "drk")}<h2 class="h2">{L["res_h2"]}</h2></div>
+    <div class="story">
+      <div class="story-panel" aria-hidden="true">
+        <div class="spanel">{slides}</div>
+        <div class="segs">{"<i></i>" * len(L["results"])}</div>
+      </div>
+      <div class="story-steps">{rsteps}</div>
+    </div>
+    <div class="nf rv"><b>{L["nf_lead"]}</b>{nf}</div>
+  </div>
+</section>
+
+<section class="svcs" id="services" data-sec="services">
+  <div class="wrap svc-in">
+    <aside class="svc-side">
+      {tile("target", "t48", "drk")}
+      <h2 class="h2">{L["svc_h2"]}</h2>
+      <a class="more" href="#contact">{L["discuss"]}{ic("arrow-right", flip)}</a>
+    </aside>
+    <div class="stack">{cards}</div>
+  </div>
+</section>
+
+<section class="proc" id="process" data-sec="process">
+  <div class="wrap">
+    <div class="proc-head rv">
+      <div class="sec-head">{tile("rocket", "t48", "acc")}<h2 class="h2">{L["proc_h2"]}</h2></div>
+      <div class="fmts">{fmts}</div>
+    </div>
+    <div class="steps"><span class="conn" aria-hidden="true"><i></i></span>{steps}</div>
+  </div>
+</section>
+
+<section id="experience" data-sec="experience">
+  <div class="wrap exp-in">
+    <aside class="exp-side">
+      {tile("briefcase", "t48", "drk")}
+      <h2 class="h2">{L["exp_h2"]}</h2>
+      <div class="creds">{creds}</div>
+    </aside>
+    <ol class="tl"><span class="tl-base" aria-hidden="true"></span><span class="tl-fill" aria-hidden="true"></span>{roles}</ol>
+  </div>
+</section>
+
+<section id="insights" data-sec="insights">
+  <div class="wrap">
+    <div class="ins-head rv">
+      <div class="sec-head">{tile("lightbulb", "t48", "drk")}<h2 class="h2">{L["ins_h2"]}</h2><span class="badge">{L["followers"]}</span></div>
+      <div class="ins-tools">
+        <button class="iconbtn" id="prev" type="button" aria-label="{L["prev"]}">{ic("arrow-left", flip)}</button>
+        <button class="iconbtn" id="next" type="button" aria-label="{L["next"]}">{ic("arrow-right", flip)}</button>
+        <a class="btn line" href="{LI}recent-activity/all/" target="_blank" rel="noopener">{ic("linkedin")}{L["follow"]}</a>
+      </div>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="{L["ins_h2"]}"></div>
+    <div class="row" id="row"></div>
+  </div>
+  <dialog class="reader" id="reader" aria-labelledby="rdTitle">
+    <div class="rd-head"><b id="rdTitle">{L["reader_title"]}</b><button class="iconbtn" id="rdClose" type="button" aria-label="{L["close"]}">{ic("x")}</button></div>
+    <div class="rd-body" id="rdBody" dir="auto" lang="ar"></div>
+    <div class="rd-foot"><a class="btn cta" id="rdLink" href="#" target="_blank" rel="noopener">{ic("linkedin")}{L["view_li"]}</a></div>
+  </dialog>
+</section>
+
+<section class="contact" id="contact" data-sec="contact">
+  <div class="wrap ct-in">
+    <div class="ct-left">
+      {tile("message-circle", "t48", "acc")}
+      <h2 class="h2">{L["ct_h2"]}</h2>
+    </div>
+    <form class="form" id="noteForm">
+      <h3>{ic("send", flip)}{L["note"]}</h3>
+      <div class="fld"><label for="nName">{L["f_name"]}</label><input id="nName" name="name" autocomplete="name" required></div>
+      <div class="fld"><label for="nCompany">{L["f_company"]}</label><input id="nCompany" name="company" autocomplete="organization"></div>
+      <span class="lbl" id="topicLbl">{L["f_topic"]}</span>
+      <div class="topics" role="group" aria-labelledby="topicLbl">{topics}</div>
+      <div class="fld"><label for="nMsg">{L["f_msg"]}</label><textarea id="nMsg" name="message"></textarea></div>
+      <button class="btn cta" type="submit">{ic("message-circle")}{L["submit"]}</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap ft">
+    <img src="assets/signature-white.png" alt="{L["sig_alt"]}">
+    <p>{L["foot"]}</p>
+    <nav class="socials" aria-label="{L["ct_h2"]}">{socials}</nav>
+    <button class="iconbtn" id="toTop" type="button" aria-label="{L["top"]}">{ic("arrow-up")}</button>
+  </div>
+</footer>
+
+<a class="fab pulse" href="{wa}" target="_blank" rel="noopener" aria-label="{L["fab"]}">{ic("message-circle")}</a>
+<div class="mbar">
+  <a class="btn cta" href="{wa}" target="_blank" rel="noopener">{ic("message-circle")}{L["cta"]}</a>
+  <a class="iconbtn" href="tel:+{PHONE}" aria-label="{L["call"]}">{ic("phone")}</a>
+</div>
+
+<script>
+window.TXT = {json.dumps(L["txt"], ensure_ascii=False)};
+{POSTS}
+{JS}
+</script>
+</body>
+</html>
+'''
+
+
+for L in (EN, AR):
+    html = page(L)
+    (ROOT / L['file']).write_text(html, encoding='utf-8')
+    print('wrote', L['file'], len(html), 'bytes')

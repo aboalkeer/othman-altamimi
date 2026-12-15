@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://othman-altamimi.com/sitemap.xml
