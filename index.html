@@ -140,6 +140,8 @@ body:not(.is-scrolled) .brand{opacity:0;pointer-events:none}
 .sig img{width:84%}
 .sig.playing canvas{display:block}
 .sig.playing img{position:absolute;width:1px;height:1px;opacity:0}
+.sig.wipe img{animation:sigwipe 2.4s cubic-bezier(.55,.1,.35,1) .15s both}
+@keyframes sigwipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--line);font-size:13px;font-weight:600}
 .eyebrow .i{width:16px;height:16px;color:var(--accent)}
 .hero h1{font-size:clamp(17px,6.9cqi,46px);line-height:1.12;letter-spacing:-.025em;margin:22px 0 28px;text-wrap:balance}
@@ -490,7 +492,7 @@ body.show-cta .fab{opacity:1;transform:none;pointer-events:auto}
   <span class="sentinel" data-top></span>
   <div class="wrap hero-in">
     <div class="hero-txt">
-      <div class="sig in"><video id="heroSig" src="assets/signature.mp4" muted playsinline preload="auto" aria-hidden="true"></video><img src="assets/signature-white.png" width="732" height="245" alt="Othman Altamimi"></div>
+      <div class="sig in"><video id="heroSig" src="assets/signature.mp4" muted autoplay playsinline webkit-playsinline disablepictureinpicture preload="auto" aria-hidden="true"></video><img src="assets/signature-white.png" width="732" height="245" alt="Othman Altamimi"></div>
       <h1 class="in d1">Scale your brand across Saudi Arabia <em>by the numbers.</em></h1>
       <ul class="pillars in d2"><li><span class="tile t32 acc"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg></span>Franchising</li><li><span class="tile t32 acc"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></span>B2B distribution</li><li><span class="tile t32 acc"><svg class="i" aria-hidden="true"><use href="#i-bar-chart-3"/></svg></span>Investor-grade numbers</li></ul>
       <a class="btn cta lg pulse in d3" id="heroCta" href="https://wa.me/966541741760?text=Hi%20Othman%2C%20I%27d%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-message-circle"/></svg>Book a consultation</a>
@@ -1255,11 +1257,21 @@ const ICON = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>
     for (let i = 0; i < d.length; i += 4) { const l = d[i + 1]; d[i] = d[i + 1] = d[i + 2] = 255; d[i + 3] = l < 24 ? 0 : l; }
     ctx.putImageData(img, 0, 0); h.classList.add('playing');
   };
-  const loop = () => { draw(); if (!v.paused && !v.ended) requestAnimationFrame(loop); };
-  v.playbackRate = 1.6; v.addEventListener('ended', draw);
-  const go = () => v.play().then(loop).catch(() => {});
-  v.readyState >= 2 ? go() : v.addEventListener('loadeddata', go, {once: true});
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && v.readyState >= 2) { v.paused && !v.ended ? go() : draw(); } });
+  let started = false, fell = false;
+  const loop = () => { if (fell) return; draw(); if (!v.paused && !v.ended) requestAnimationFrame(loop); };
+  /* fallback when the phone blocks autoplay (iOS Low Power Mode, data saver): the static signature is revealed stroke-wise */
+  const fallback = () => { if (started || fell) return; fell = true; v.pause(); h.classList.add('wipe'); };
+  v.playbackRate = 1.6; v.addEventListener('ended', () => fell || draw());
+  /* iOS only loads video data after play() is called, so call it now instead of waiting for loadeddata */
+  v.addEventListener('playing', () => { if (fell) { v.pause(); return; } v.playbackRate = 1.6; if (!started) { started = true; loop(); } });
+  const go = () => { if (fell) return; try { const p = v.play(); if (p) p.catch(() => document.hidden || fallback()); } catch (e) { fallback(); } };
+  v.addEventListener('error', fallback);
+  go();
+  setTimeout(() => { if (!document.hidden) fallback(); }, 1800);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || fell) return;
+    if (!started) { go(); setTimeout(fallback, 1800); } else if (v.paused && !v.ended) { v.play().then(loop).catch(() => {}); } else draw();
+  });
 })();
 
 /* ---- compact nav once the hero top leaves ---- */

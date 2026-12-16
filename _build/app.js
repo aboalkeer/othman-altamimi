@@ -17,11 +17,21 @@ const ICON = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>
     for (let i = 0; i < d.length; i += 4) { const l = d[i + 1]; d[i] = d[i + 1] = d[i + 2] = 255; d[i + 3] = l < 24 ? 0 : l; }
     ctx.putImageData(img, 0, 0); h.classList.add('playing');
   };
-  const loop = () => { draw(); if (!v.paused && !v.ended) requestAnimationFrame(loop); };
-  v.playbackRate = 1.6; v.addEventListener('ended', draw);
-  const go = () => v.play().then(loop).catch(() => {});
-  v.readyState >= 2 ? go() : v.addEventListener('loadeddata', go, {once: true});
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && v.readyState >= 2) { v.paused && !v.ended ? go() : draw(); } });
+  let started = false, fell = false;
+  const loop = () => { if (fell) return; draw(); if (!v.paused && !v.ended) requestAnimationFrame(loop); };
+  /* fallback when the phone blocks autoplay (iOS Low Power Mode, data saver): the static signature is revealed stroke-wise */
+  const fallback = () => { if (started || fell) return; fell = true; v.pause(); h.classList.add('wipe'); };
+  v.playbackRate = 1.6; v.addEventListener('ended', () => fell || draw());
+  /* iOS only loads video data after play() is called, so call it now instead of waiting for loadeddata */
+  v.addEventListener('playing', () => { if (fell) { v.pause(); return; } v.playbackRate = 1.6; if (!started) { started = true; loop(); } });
+  const go = () => { if (fell) return; try { const p = v.play(); if (p) p.catch(() => document.hidden || fallback()); } catch (e) { fallback(); } };
+  v.addEventListener('error', fallback);
+  go();
+  setTimeout(() => { if (!document.hidden) fallback(); }, 1800);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || fell) return;
+    if (!started) { go(); setTimeout(fallback, 1800); } else if (v.paused && !v.ended) { v.play().then(loop).catch(() => {}); } else draw();
+  });
 })();
 
 /* ---- compact nav once the hero top leaves ---- */

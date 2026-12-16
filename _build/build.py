@@ -354,7 +354,7 @@ def page(L):
   <span class="sentinel" data-top></span>
   <div class="wrap hero-in">
     <div class="hero-txt">
-      <div class="sig in"><video id="heroSig" src="assets/signature.mp4" muted playsinline preload="auto" aria-hidden="true"></video><img src="{SIG} alt="{L["sig_alt"]}"></div>
+      <div class="sig in"><video id="heroSig" src="assets/signature.mp4" muted autoplay playsinline webkit-playsinline disablepictureinpicture preload="auto" aria-hidden="true"></video><img src="{SIG} alt="{L["sig_alt"]}"></div>
       <h1 class="in d1">{L["h1"]}</h1>
       <ul class="pillars in d2">{pillars}</ul>
       <a class="btn cta lg pulse in d3" id="heroCta" href="{wa}" target="_blank" rel="noopener">{ic("message-circle")}{L["cta"]}</a>
