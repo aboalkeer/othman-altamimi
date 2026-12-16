@@ -75,8 +75,8 @@ def tile(name, size='t40', tone=''):
 # ---------------------------------------------------------------- content
 EN = dict(
  lang='en', dir='ltr', file='index.html', other='ar.html', other_lang='ar', other_label='العربية', self_url=D + '/',
- title='Othman Altamimi | Franchise &amp; Business Development Advisor',
- desc='Othman Altamimi is a franchise and business development consultant in Riyadh who helps brands scale across Saudi Arabia, with 350+ points of sale from zero.',
+ site_name='Othman Altamimi - Business Development', site_alt='عثمان التميمي - مطور أعمال', title='Othman Altamimi - Business Development &amp; Franchising',
+ desc='Business developer in Riyadh helping brands grow and franchise across Saudi Arabia and the GCC: 350+ points of sale and 10+ franchises. Book a consultation.',
  og_desc='I help brands scale across Saudi Arabia through franchising and B2B distribution — with the numbers investors trust.',
  locale='en_US', alt_locale='ar_SA', og_alt='Othman Altamimi, business development and franchise consultant in Riyadh', skip='Skip to content', menu='Menu', close='Close',
  nav=[('results', 'award', 'Results'), ('services', 'target', 'Services'), ('process', 'rocket', 'Process'),
@@ -142,8 +142,8 @@ EN = dict(
 
 AR = dict(
  lang='ar', dir='rtl', file='ar.html', other='./', other_lang='en', other_label='English', self_url=D + '/ar.html',
- title='عثمان التميمي | مستشار تطوير الأعمال والامتياز التجاري',
- desc='عثمان التميمي، مستشار تطوير الأعمال والامتياز التجاري في الرياض. يساعد العلامات التجارية على التوسع في السعودية، وبنى أكثر من 350 نقطة بيع من الصفر.',
+ site_name='عثمان التميمي - مطور أعمال', site_alt='Othman Altamimi - Business Development', title='عثمان التميمي - مطور أعمال ومستشار امتياز تجاري',
+ desc='مطور أعمال في الرياض يساعد العلامات التجارية على النمو والتوسع بالامتياز في السعودية والخليج: أكثر من 350 نقطة بيع و10 امتيازات. احجز استشارتك.',
  og_desc='أساعد العلامات التجارية على التوسع في المملكة عبر الامتياز التجاري والتوزيع — بأرقام يثق بها المستثمرون.',
  locale='ar_SA', alt_locale='en_US', og_alt='عثمان التميمي، مستشار تطوير الأعمال والامتياز التجاري في الرياض', skip='انتقل إلى المحتوى', menu='القائمة', close='إغلاق',
  nav=[('results', 'award', 'الإنجازات'), ('services', 'target', 'الخدمات'), ('process', 'rocket', 'المنهجية'),
@@ -321,8 +321,8 @@ def page(L):
     faq = ''.join(f'<details class="rv"><summary><h3>{q}</h3>{ic("plus")}</summary><p>{a}</p></details>' for q, a in home_faq)
     pid = D + "/#othman"
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "WebSite", "@id": D + "/#website", "url": D + "/", "name": "Othman Altamimi",
-         "alternateName": "عثمان التميمي", "inLanguage": ["en", "ar"], "publisher": {"@id": pid}},
+        {"@type": "WebSite", "@id": D + "/#website", "url": D + "/", "name": L["site_name"],
+         "alternateName": [L["site_alt"], "Othman Altamimi", "عثمان التميمي"], "inLanguage": ["en", "ar"], "publisher": {"@id": pid}},
         {"@type": "ProfilePage", "@id": L["self_url"] + "#webpage", "url": L["self_url"], "name": strip(L["title"]),
          "description": strip(L["desc"]), "inLanguage": L["lang"], "isPartOf": {"@id": D + "/#website"},
          "mainEntity": {"@id": pid}, "dateModified": MODIFIED,
@@ -353,7 +353,7 @@ def page(L):
 <meta name="description" content="{L["desc"]}">
 <meta name="author" content="Othman Altamimi">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<meta property="og:site_name" content="Othman Altamimi">
+<meta property="og:site_name" content="{L["site_name"]}">
 <meta property="og:title" content="{L["title"]}">
 <meta property="og:description" content="{L["og_desc"]}">
 <meta property="og:locale" content="{L["locale"]}">
@@ -591,7 +591,7 @@ def faq_page(L):
 <meta name="description" content="{L["faq_desc"]}">
 <meta name="author" content="Othman Altamimi">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta property="og:site_name" content="Othman Altamimi">
+<meta property="og:site_name" content="{L["site_name"]}">
 <meta property="og:title" content="{L["faq_title"]}">
 <meta property="og:description" content="{L["faq_desc"]}">
 <meta property="og:locale" content="{L["locale"]}">
@@ -778,7 +778,7 @@ def article_page(a, n):
 <meta name="description" content="{a["desc"]}">
 <meta name="author" content="عثمان التميمي">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta property="og:site_name" content="Othman Altamimi">
+<meta property="og:site_name" content="{L["site_name"]}">
 <meta property="og:title" content="{a["title"]}">
 <meta property="og:description" content="{a["desc"]}">
 <meta property="og:locale" content="ar_SA">
