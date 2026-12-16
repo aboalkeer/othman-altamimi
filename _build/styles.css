@@ -361,16 +361,27 @@ body.show-cta .fab{opacity:1;transform:none;pointer-events:auto}
   .fchip.c1{top:auto;bottom:28px;inset-inline-start:0;animation:none}
   .mbar{transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
   body.show-cta .mbar{transform:none}
-  .story{flex-direction:column;gap:0}
-  .story-panel{display:none}
-  .story-steps{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .rstep{min-height:0;opacity:1;background:var(--dark);border-radius:20px;padding:18px;gap:8px}
-  .rstep .tile{background:var(--accent)!important;color:var(--ink)!important}
-  .rstep .st{font-size:32px}
-  .rstep .st .i{width:30px;height:30px}
-  .rstep h3{font-size:17px}
-  .rstep p{font-size:13.5px}
-  .rstep:last-child:nth-child(odd){grid-column:1/-1}
+  /* phone: same scroll story as desktop - sticky number panel on top, steps scroll beneath it */
+  .story{flex-direction:column;gap:0;align-items:stretch}
+  .story-panel{display:block;width:100%;top:64px;z-index:2;background:var(--page);padding:10px 0 14px;margin-top:-10px}
+  .story-panel::after{content:"";position:absolute;inset-inline:0;top:100%;height:56px;background:linear-gradient(var(--page) 30%,transparent);pointer-events:none}
+  .spanel{height:196px;border-radius:22px}
+  .spanel::before{width:260px;height:260px;inset-inline-end:-90px;bottom:-120px}
+  .spanel::after{width:150px;height:150px;inset-inline-end:-30px;bottom:-60px}
+  .slide{inset:20px 22px;transform:translateY(18px)}
+  .slide.before{transform:translateY(-18px)}
+  .slide.on{transform:none}
+  .slide .t64{width:44px;height:44px;border-radius:14px}
+  .slide .t64 .i{width:22px;height:22px}
+  .slide .big{font-size:60px}
+  .slide .big .i{width:56px;height:56px}
+  .slide p{font-size:15px;margin-top:6px}
+  .segs{margin-top:10px}
+  .story-steps{width:100%;padding:4px 0 14vh}
+  .rstep{min-height:32vh;opacity:.35;gap:8px;padding:0 2px}
+  .rstep .st{display:none}
+  .rstep h3{font-size:22px}
+  .rstep p{font-size:15px}
   .nf{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px}
   .nf b{grid-column:1/-1;margin:0 0 4px}
   .nf span{justify-content:center;min-height:40px}

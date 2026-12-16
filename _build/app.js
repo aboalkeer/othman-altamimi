@@ -57,9 +57,11 @@ const track = vh => {
   let sec = secs[0].dataset.sec;
   for (const s of secs) if (s.getBoundingClientRect().top <= vh * .45) sec = s.dataset.sec;
   if (sec !== curSec) { curSec = sec; setSec(sec); }
-  if (rsteps.length && innerWidth > 860) {
+  if (rsteps.length) {
+    /* phone: the sticky panel covers the top, so aim at the middle of the space under it */
+    const sp = innerWidth > 860 ? null : $('.story-panel'), line = sp ? (sp.getBoundingClientRect().bottom + vh) / 2 : vh / 2;
     let best = 0, bd = Infinity;
-    rsteps.forEach((r, i) => { const b = r.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - vh / 2); if (d < bd) { bd = d; best = i; } });
+    rsteps.forEach((r, i) => { const b = r.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - line); if (d < bd) { bd = d; best = i; } });
     if (best !== curRes) { curRes = best; setRes(best); }
   }
 };
