@@ -2,7 +2,7 @@
 # post = index in posts.js (0 = newest). Dates come from the LinkedIn post id.
 
 ARTICLES = [
-    dict(post=4, slug='insights-irr',
+    dict(post=4, slug='insights-irr', seo='معدل العائد الداخلي IRR: هل الربح الأعلى هو الأفضل؟',
          title='معدل العائد الداخلي IRR: هل الربح الأعلى هو الاستثمار الأفضل؟',
          desc='ما هو معدل العائد الداخلي IRR، ولماذا يهم توقيت التدفقات النقدية عند المقارنة بين الفرص الاستثمارية؟ شرح مبسط بمثال من عثمان التميمي.'),
     dict(post=3, slug='insights-valuation',

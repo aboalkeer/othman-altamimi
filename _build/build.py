@@ -75,7 +75,7 @@ def tile(name, size='t40', tone=''):
 # ---------------------------------------------------------------- content
 EN = dict(
  lang='en', dir='ltr', file='index.html', other='ar.html', other_lang='ar', other_label='العربية', self_url=D + '/',
- title='Othman Altamimi | Franchise &amp; Business Development Consultant',
+ title='Othman Altamimi | Franchise &amp; Business Development Advisor',
  desc='Othman Altamimi is a franchise and business development consultant in Riyadh who helps brands scale across Saudi Arabia, with 350+ points of sale from zero.',
  og_desc='I help brands scale across Saudi Arabia through franchising and B2B distribution — with the numbers investors trust.',
  locale='en_US', alt_locale='ar_SA', og_alt='Othman Altamimi, business development and franchise consultant in Riyadh', skip='Skip to content', menu='Menu', close='Close',
@@ -123,7 +123,7 @@ EN = dict(
  reader_title='Othman Altamimi · LinkedIn',
  faq_h2='Frequently asked questions',
  art_nav='Articles', read_art='Read as an article', faq=FAQ_EN, faq_nav='FAQ', faq_file='faq.html', faq_other='ar-faq.html', faq_all='All questions', home='Home',
- faq_title='Business Development, Growth &amp; Franchise FAQ | Othman Altamimi',
+ faq_title='Business Development &amp; Franchise FAQ | Othman Altamimi',
  faq_desc='Answers on business development, growth plans, B2B distribution, franchising in Saudi Arabia and the numbers investors check, from consultant Othman Altamimi.',
  faq_h1='Business development, growth &amp; franchising <em>questions, answered.</em>',
  faq_lead='Straight answers on business development, growth, distribution, franchising in Saudi Arabia and the numbers investors check.',
@@ -736,6 +736,8 @@ def article_page(a, n):
     mins = max(1, round(len(text.split()) / 180))
     rt = {1: 'قراءة دقيقة', 2: 'قراءة دقيقتين'}.get(mins, f'قراءة {mins} دقائق')
     body, htags = post_body(text)
+    seo_t = a.get('seo') or a['title']
+    if len(seo_t) + 16 <= 60: seo_t += ' | عثمان التميمي'
     wa = f'https://wa.me/{PHONE}?text={quote(L["wa_text"])}'
     links = {'wa': wa, 'mail': f'mailto:{EMAIL}', 'tel': f'tel:+{PHONE}', 'li': LI}
     socials = ''.join(
@@ -766,7 +768,7 @@ def article_page(a, n):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{a["title"]} | عثمان التميمي</title>
+<title>{seo_t}</title>
 <meta name="description" content="{a["desc"]}">
 <meta name="author" content="عثمان التميمي">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -895,7 +897,8 @@ def articles_page():
     head_end = html.index('<script type="application/ld+json">')
     head = html[:head_end]
     a0 = ARTICLES[0]
-    for o, n in [(f'<title>{a0["title"]} | عثمان التميمي</title>', f'<title>{title}</title>'),
+    head = re.sub(r'<title>.*?</title>', f'<title>{title}</title>', head)
+    for o, n in [
                  (f'content="{a0["title"]}"', f'content="{title}"'), (f'content="{a0["desc"]}"', f'content="{desc}"'),
                  (f'{D}/{a0["slug"]}.html', url), ('content="article"', 'content="website"')]:
         head = head.replace(o, n)
