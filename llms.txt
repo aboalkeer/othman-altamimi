@@ -25,6 +25,14 @@
 - [FAQ (English)](https://othman-altamimi.com/faq.html): 20 answers on business development, growth and expansion, franchising in Saudi Arabia and investor numbers.
 - [FAQ (Arabic)](https://othman-altamimi.com/ar-faq.html): the same questions in Arabic.
 
+## Articles (Arabic, by Othman Altamimi)
+- [معدل العائد الداخلي IRR: هل الربح الأعلى هو الاستثمار الأفضل؟](https://othman-altamimi.com/insights-irr.html): ما هو معدل العائد الداخلي IRR، ولماذا يهم توقيت التدفقات النقدية عند المقارنة بين الفرص الاستثمارية؟ شرح مبسط بمثال من عثمان التميمي.
+- [التقييم المالي Valuation: كم تساوي شركتك فعلًا؟](https://othman-altamimi.com/insights-valuation.html): الفرق بين القيمة والسعر والتقييم، وأشهر طرق تقييم الشركات DCF والشركات المماثلة والصفقات السابقة، والعوامل التي ترفع قيمة الشركة.
+- [الفحص النافي للجهالة Due Diligence: ماذا تفحص قبل أن تستثمر؟](https://othman-altamimi.com/insights-due-diligence.html): الجوانب الخمسة للفحص النافي للجهالة قبل الاستثمار أو الاستحواذ: المالي والقانوني والتشغيلي والتجاري والضريبي، ولماذا قد يغيّر قيمة الصفقة.
+- [أخطر رقم في الشركة: عندما يخدعك نمو المبيعات](https://othman-altamimi.com/insights-growth-quality.html): نمو المبيعات 40% قد يخفي ارتفاع تكلفة اكتساب العميل وتراجع الولاء. كيف تقرأ جودة النمو واستدامته بدل الاحتفال بالرقم وحده.
+- [في 2027: لماذا قد تخسر الشركات بسبب نجاحها القديم؟](https://othman-altamimi.com/insights-2027.html): الميزة التنافسية لها عمر افتراضي. لماذا قد تحتاج الشركات في 2027 إلى الربحية بدل التوسع، وقوة النموذج بدل عدد الفروع.
+- [ماذا تعلّمت من 7-Eleven عن التوسع والامتياز التجاري؟](https://othman-altamimi.com/insights-7-eleven.html): من بانكوك إلى طوكيو: ثلاثة دروس من 7-Eleven في التوسع التجاري والامتياز، ولماذا التوسع الناجح تكرار لمنظومة لا للفروع فقط.
+
 ## Contact
 - WhatsApp / phone: +966 54 174 1760
 - Email: othmanaltamimi77@gmail.com

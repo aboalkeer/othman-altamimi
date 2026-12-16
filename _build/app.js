@@ -142,6 +142,8 @@ row.addEventListener('click', e => {
   const p = POSTS[+b.dataset.i];
   $('#rdBody').innerHTML = esc(p.text).replace(/(^|\s)(#[^\s#]+)/g, '$1<span class="htag">$2</span>');
   $('#rdLink').href = p.url;
+  const art = (window.ARTS || {})[+b.dataset.i], ra = $('#rdArt');
+  if (ra) { ra.hidden = !art; if (art) ra.href = art; }
   reader.showModal(); $('#rdBody').scrollTop = 0;
 });
 $('#rdClose').addEventListener('click', () => reader.close());

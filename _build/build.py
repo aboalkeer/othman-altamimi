@@ -5,6 +5,8 @@ Run:  python _build/build.py      (from the project folder)
 import json, re, pathlib
 from urllib.parse import quote
 from faq_content import FAQ_EN, FAQ_AR, HOME_PICK
+from articles import ARTICLES
+import datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 B = ROOT / '_build'
@@ -120,7 +122,7 @@ EN = dict(
  ins_h2='Insights on franchising &amp; growth', followers='<span class="num">1,740+</span> followers', follow='Follow', prev='Previous', next='Next',
  reader_title='Othman Altamimi · LinkedIn',
  faq_h2='Frequently asked questions',
- faq=FAQ_EN, faq_nav='FAQ', faq_file='faq.html', faq_other='ar-faq.html', faq_all='All questions', home='Home',
+ arts_lbl='Featured articles (in Arabic)', read_art='Read as an article', faq=FAQ_EN, faq_nav='FAQ', faq_file='faq.html', faq_other='ar-faq.html', faq_all='All questions', home='Home',
  faq_title='Business Development, Growth &amp; Franchise FAQ | Othman Altamimi',
  faq_desc='Answers on business development, growth plans, B2B distribution, franchising in Saudi Arabia and the numbers investors check, from consultant Othman Altamimi.',
  faq_h1='Business development, growth &amp; franchising <em>questions, answered.</em>',
@@ -187,7 +189,7 @@ AR = dict(
  ins_h2='رؤى في الامتياز والنمو', followers='<span class="num">1,740+</span> متابع', follow='تابِع', prev='السابق', next='التالي',
  reader_title='عثمان التميمي · لينكدإن',
  faq_h2='أسئلة شائعة',
- faq=FAQ_AR, faq_nav='الأسئلة الشائعة', faq_file='ar-faq.html', faq_other='faq.html', faq_all='كل الأسئلة', home='الرئيسية',
+ arts_lbl='مقالات مختارة', read_art='اقرأه كمقال', faq=FAQ_AR, faq_nav='الأسئلة الشائعة', faq_file='ar-faq.html', faq_other='faq.html', faq_all='كل الأسئلة', home='الرئيسية',
  faq_title='أسئلة تطوير الأعمال والنمو والامتياز | عثمان التميمي',
  faq_desc='إجابات عن تطوير الأعمال وخطط النمو والتوزيع بين الشركات والامتياز التجاري في السعودية والأرقام التي يفحصها المستثمر، من المستشار عثمان التميمي.',
  faq_h1='أسئلة تطوير الأعمال والنمو والامتياز <em>بإجابات واضحة.</em>',
@@ -310,6 +312,7 @@ def page(L):
 
     home_faq = [L['faq'][g][2][q] for g, q in HOME_PICK]
     faq = ''.join(f'<details class="rv"><summary><h3>{q}</h3>{ic("plus")}</summary><p>{a}</p></details>' for q, a in home_faq)
+    arts = ''.join(f'<a href="{a["slug"]}.html" lang="ar" dir="rtl">{ic("book-open")}<span>{bidi(a["title"])}</span></a>' for a in ARTICLES)
     pid = D + "/#othman"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "@id": D + "/#website", "url": D + "/", "name": "Othman Altamimi",
@@ -483,11 +486,12 @@ def page(L):
     </div>
     <div class="filters" id="filters" role="group" aria-label="{L["ins_h2"]}"></div>
     <div class="row" id="row">{posts_html(L)}</div>
+    <div class="arts-w"><b>{L["arts_lbl"]}</b><nav class="arts" aria-label="{L["arts_lbl"]}">{arts}</nav></div>
   </div>
   <dialog class="reader" id="reader" aria-labelledby="rdTitle">
     <div class="rd-head"><b id="rdTitle">{L["reader_title"]}</b><button class="iconbtn" id="rdClose" type="button" aria-label="{L["close"]}">{ic("x")}</button></div>
     <div class="rd-body" id="rdBody" dir="auto" lang="ar"></div>
-    <div class="rd-foot"><a class="btn cta" id="rdLink" href="#" target="_blank" rel="noopener">{ic("linkedin")}{L["view_li"]}</a></div>
+    <div class="rd-foot"><a class="btn cta" id="rdLink" href="#" target="_blank" rel="noopener">{ic("linkedin")}{L["view_li"]}</a><a class="btn soft" id="rdArt" href="#" hidden>{ic("book-open")}{L["read_art"]}</a></div>
   </dialog>
 </section>
 
@@ -535,6 +539,7 @@ def page(L):
 
 <script>
 window.TXT = {json.dumps(L["txt"], ensure_ascii=False)};
+window.ARTS = {json.dumps({a['post']: a['slug'] + '.html' for a in ARTICLES})};
 {POSTS}
 {JS}
 </script>
@@ -648,6 +653,221 @@ def faq_page(L):
 </html>
 '''
 
+
+def post_date(i):
+    ms = int(_U[i].split(':')[1]) >> 22
+    return datetime.datetime.fromtimestamp(ms / 1000, datetime.timezone.utc).date()
+
+AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+
+def bidi(t):
+    """Keep mixed tokens like 7-Eleven in the right order inside Arabic text."""
+    return re.sub(r'(?<![\w-])(\d+-[A-Za-z][\w-]*)', r'<bdi>\1</bdi>', t)
+
+def post_body(text):
+    """Post text exactly as published (no word changed), laid out as an article:
+    lead, sub-headings, card lists, numbered steps, quote and a closing takeaway."""
+    lines = [x.rstrip() for x in text.strip().split('\n')]
+    tags = []
+    if lines and re.fullmatch(r'(#[^\s#]+\s*)+', lines[-1].strip()):
+        tags = lines.pop().split()
+    # group into blocks: paragraphs (list of lines) and lists (kind, items); blank lines never split a list
+    blocks, para = [], []
+    for x in lines + ['']:
+        t = x.strip()
+        m = re.match(r'^(\*|\d+\.)\s+(.*)', t)
+        if m:
+            if para: blocks.append(('p', para)); para = []
+            k = 'ul' if m.group(1) == '*' else 'ol'
+            if blocks and blocks[-1][0] == k: blocks[-1][1].append(m.group(2))
+            else: blocks.append((k, [m.group(2)]))
+        elif not t:
+            if para: blocks.append(('p', para)); para = []
+        else:
+            para.append(t)
+    E = lambda t: bidi(esc(t))
+    def term(t):  # "Term: description" -> bold term
+        m = re.match(r'^([^:：]{1,32}:)\s*(.+)$', t)
+        return f'<b>{E(m.group(1))}</b> <span>{E(m.group(2))}</span>' if m else f'<span>{E(t)}</span>'
+    series = ''
+    if blocks and blocks[0][0] == 'p' and 'الحلقة' in blocks[0][1][0] and '|' in blocks[0][1][0]:
+        series = blocks.pop(0)[1][0]
+    out, take, closing = [], None, None
+    for n, (k, v) in enumerate(blocks):
+        last = n == len(blocks) - 1
+        if k in ('ul', 'ol'):
+            plain = k == 'ul' and not any(re.match(r'^[^:：]{1,32}:\s*.+$', x) for x in v) and max(len(x) for x in v) <= 40
+            out.append(f'<{k} class="a-{k}{" a-chips" if plain else ""}">' + ''.join(f'<li>{term(x) if k == "ul" else E(x)}</li>' for x in v) + f'</{k}>')
+            continue
+        one = len(v) == 1
+        t0 = v[0]
+        if n == 0:
+            out.append('<p class="a-lead">' + '<br>'.join(E(x) for x in v) + '</p>'); continue
+        if one and t0 in ('الخلاصة:',):
+            take = len(out); out.append(None); continue
+        if one and re.match(r'^[«"“].*[»"”]\.?$', t0):
+            out.append(f'<blockquote class="a-quote">{E(t0)}</blockquote>'); continue
+        if one and re.match(r'^مثال:\s', t0):
+            out.append(f'<div class="a-note"><b>مثال:</b><p>{E(t0[5:].strip())}</p></div>'); continue
+        if not one and len(v[0]) <= 24 and v[0].endswith(':'):
+            out.append(f'<div class="{"a-take" if last else "a-note"}"><b>{E(v[0])}</b><p>' + '<br>'.join(E(x) for x in v[1:]) + '</p></div>'); continue
+        if one and len(t0) <= 45 and t0[-1] in ':؟?' and not last:
+            out.append(f'<h2 class="a-h">{E(t0)}</h2>'); continue
+        out.append('<p>' + '<br>'.join(E(x) for x in v) + '</p>')
+    if take is not None:
+        rest = [x for x in out[take + 1:]]
+        out = out[:take] + ['<div class="a-take"><b>الخلاصة:</b>' + ''.join(rest) + '</div>']
+    elif out and out[-1].startswith('<p>'):
+        out[-1] = '<p class="a-end">' + out[-1][3:]
+    head = f'<span class="a-series">{E(series)}</span>' if series else ''
+    return head + ''.join(out), tags
+
+def article_page(a, n):
+    L = AR
+    i = a['post']; tags_, text = _P[i]
+    url = f'{D}/{a["slug"]}.html'
+    li_url = f'https://www.linkedin.com/feed/update/urn:li:{_U[i]}/'
+    d = post_date(i); d_ar = f'{d.day} {AR_MONTHS[d.month - 1]} {d.year}'
+    mins = max(1, round(len(text.split()) / 180))
+    rt = {1: 'قراءة دقيقة', 2: 'قراءة دقيقتين'}.get(mins, f'قراءة {mins} دقائق')
+    body, htags = post_body(text)
+    wa = f'https://wa.me/{PHONE}?text={quote(L["wa_text"])}'
+    links = {'wa': wa, 'mail': f'mailto:{EMAIL}', 'tel': f'tel:+{PHONE}', 'li': LI}
+    socials = ''.join(
+        f'<a class="iconbtn" href="{links[k]}"{" target=_blank rel=noopener" if k in ("wa", "li") else ""} aria-label="{t}" title="{t}">{ic(i_)}</a>'
+        for i_, t, s_, k, pri in L['chans'])
+    nav = ''.join(f'<a class="pill" href="ar.html#{k}">{ic(i_)}<span>{t}</span></a>' for k, i_, t in L['nav'])
+    nav += f'<a class="pill" href="{L["faq_file"]}">{ic("circle-help")}<span>{L["faq_nav"]}</span></a>'
+    cats = dict(L['txt']['filters'])
+    cat = cats.get(tags_[0], '')
+    others = [b for b in ARTICLES if b is not a][:3]
+    rel = ''.join(f'<a class="art-rel" href="{b["slug"]}.html"><span class="tag">{cats.get(_P[b["post"]][0][0], "")}</span><b>{bidi(b["title"])}</b>{ic("arrow-left")}</a>' for b in others)
+    ht = ''.join(f'<span>{esc(h)}</span>' for h in htags)
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BlogPosting", "@id": url + "#article", "headline": a["title"], "description": a["desc"], "inLanguage": "ar",
+         "datePublished": d.isoformat(), "dateModified": MODIFIED, "url": url, "mainEntityOfPage": url,
+         "image": D + "/assets/og-image.jpg", "wordCount": len(text.split()),
+         "keywords": [h.lstrip('#').replace('_', ' ') for h in htags],
+         "author": {"@id": D + "/#othman"}, "publisher": {"@id": D + "/#othman"}, "isPartOf": {"@id": D + "/#website"},
+         "sameAs": li_url},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": D + "/ar.html"},
+            {"@type": "ListItem", "position": 2, "name": "رؤى", "item": D + "/ar.html#insights"},
+            {"@type": "ListItem", "position": 3, "name": a["title"], "item": url}]},
+        {"@type": "Person", "@id": D + "/#othman", "name": "Othman Altamimi", "alternateName": "عثمان التميمي", "url": D + "/",
+         "jobTitle": "Business Development & Franchise Brand Manager", "sameAs": [LI]}]}
+    return f'''<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{a["title"]} | عثمان التميمي</title>
+<meta name="description" content="{a["desc"]}">
+<meta name="author" content="عثمان التميمي">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:site_name" content="Othman Altamimi">
+<meta property="og:title" content="{a["title"]}">
+<meta property="og:description" content="{a["desc"]}">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="{d.isoformat()}">
+<meta property="article:author" content="{D}/ar.html">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{D}/assets/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{L["og_alt"]}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{a["title"]}">
+<meta name="twitter:description" content="{a["desc"]}">
+<meta name="twitter:image" content="{D}/assets/og-image.jpg">
+<meta name="theme-color" content="#0e4c50">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<style>
+{CSS}
+</style>
+</head>
+<body class="is-scrolled fq-page">
+{SPRITE}
+<a class="skip" href="#main">{L["skip"]}</a>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="ar.html" aria-label="الرئيسية"><img src="{SIG} alt="{L["sig_alt"]}"></a>
+    <nav class="pills" aria-label="{L["menu"]}">{nav}</nav>
+    <div class="nav-end">
+      <a class="iconbtn" href="./" hreflang="en" lang="en" aria-label="English" title="English">{ic("globe")}</a>
+      <a class="iconbtn fq-home" href="ar.html" aria-label="الرئيسية" title="الرئيسية">{ic("arrow-left", "flip")}</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <article>
+    <span class="art-prog" aria-hidden="true"></span>
+    <header class="fq-hero art-hero">
+      <div class="wrap art-grid">
+        <div class="art-head">
+          <nav class="crumbs" aria-label="مسار التنقل"><a href="ar.html">الرئيسية</a><span aria-hidden="true">/</span><a href="ar.html#insights">رؤى</a></nav>
+          <span class="art-cat">{ic(TAG_ICON.get(tags_[0], "lightbulb"))}{cat}</span>
+          <h1>{bidi(a["title"])}</h1>
+          <div class="art-meta">
+            <picture><source type="image/webp" srcset="assets/othman.webp"><img src="assets/othman.png" alt="" width="487" height="647"></picture>
+            <div><b>عثمان التميمي</b><span><time datetime="{d.isoformat()}">{d_ar}</time> · {rt}</span></div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="art-body">
+      <div class="wrap art-grid">
+        <div class="art-main">
+          <div class="art-text">{body}</div>
+          <div class="art-tags">{ht}</div>
+          <a class="btn line-d" href="{li_url}" target="_blank" rel="noopener">{ic("linkedin")}نُشر أولًا على لينكدإن</a>
+        </div>
+        <aside class="art-side">
+          <div class="side-card">
+            <picture><source type="image/webp" srcset="assets/othman.webp"><img src="assets/othman.png" alt="" width="487" height="647" loading="lazy"></picture>
+            <b>عثمان التميمي</b>
+            <span>مستشار تطوير الأعمال والامتياز التجاري، الرياض</span>
+            <ul class="side-facts"><li><b class="num">350+</b>نقطة بيع</li><li><b class="num">+22%</b>نمو</li><li><b class="num">10+</b>امتياز</li></ul>
+            <a class="btn cta" href="{wa}" target="_blank" rel="noopener">{ic("message-circle")}{L["cta"]}</a>
+          </div>
+        </aside>
+      </div>
+      <div class="wrap">
+        <section class="art-more" aria-labelledby="more{n}">
+          <div class="art-more-h"><h2 id="more{n}">مقالات أخرى</h2><a class="more" href="{L["faq_file"]}">{L["faq_nav"]}{ic("arrow-right", "flip")}</a></div>
+          <div class="art-rels">{rel}</div>
+        </section>
+      </div>
+    </div>
+  </article>
+</main>
+<footer>
+  <div class="wrap ft">
+    <img src="{SIG} loading="lazy" decoding="async" alt="{L["sig_alt"]}">
+    <p>{L["foot"]} · <a class="ft-link" href="{L["faq_file"]}">{L["faq_nav"]}</a></p>
+    <nav class="socials" aria-label="{L["ct_h2"]}">{socials}</nav>
+  </div>
+</footer>
+<script>(()=>{{const p=document.querySelector('.art-prog');const f=()=>{{const h=document.documentElement;p.style.transform='scaleX('+Math.min(1,h.scrollTop/((h.scrollHeight-h.clientHeight)||1))+')'}};addEventListener('scroll',f,{{passive:true}});f()}})();</script>
+</body>
+</html>
+'''
+
+
+for n, a in enumerate(ARTICLES):
+    html = article_page(a, n)
+    (ROOT / (a['slug'] + '.html')).write_text(html, encoding='utf-8')
+    print('wrote', a['slug'] + '.html', len(html), 'bytes')
 
 for L in (EN, AR):
     html = faq_page(L)
