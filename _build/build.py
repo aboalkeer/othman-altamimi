@@ -122,7 +122,7 @@ EN = dict(
  ins_h2='Insights on franchising &amp; growth', followers='<span class="num">1,740+</span> followers', follow='Follow', prev='Previous', next='Next',
  reader_title='Othman Altamimi · LinkedIn',
  faq_h2='Frequently asked questions',
- arts_lbl='Featured articles (in Arabic)', read_art='Read as an article', faq=FAQ_EN, faq_nav='FAQ', faq_file='faq.html', faq_other='ar-faq.html', faq_all='All questions', home='Home',
+ art_nav='Articles', read_art='Read as an article', faq=FAQ_EN, faq_nav='FAQ', faq_file='faq.html', faq_other='ar-faq.html', faq_all='All questions', home='Home',
  faq_title='Business Development, Growth &amp; Franchise FAQ | Othman Altamimi',
  faq_desc='Answers on business development, growth plans, B2B distribution, franchising in Saudi Arabia and the numbers investors check, from consultant Othman Altamimi.',
  faq_h1='Business development, growth &amp; franchising <em>questions, answered.</em>',
@@ -189,7 +189,7 @@ AR = dict(
  ins_h2='رؤى في الامتياز والنمو', followers='<span class="num">1,740+</span> متابع', follow='تابِع', prev='السابق', next='التالي',
  reader_title='عثمان التميمي · لينكدإن',
  faq_h2='أسئلة شائعة',
- arts_lbl='مقالات مختارة', read_art='اقرأه كمقال', faq=FAQ_AR, faq_nav='الأسئلة الشائعة', faq_file='ar-faq.html', faq_other='faq.html', faq_all='كل الأسئلة', home='الرئيسية',
+ art_nav='المقالات', read_art='اقرأه كمقال', faq=FAQ_AR, faq_nav='الأسئلة الشائعة', faq_file='ar-faq.html', faq_other='faq.html', faq_all='كل الأسئلة', home='الرئيسية',
  faq_title='أسئلة تطوير الأعمال والنمو والامتياز | عثمان التميمي',
  faq_desc='إجابات عن تطوير الأعمال وخطط النمو والتوزيع بين الشركات والامتياز التجاري في السعودية والأرقام التي يفحصها المستثمر، من المستشار عثمان التميمي.',
  faq_h1='أسئلة تطوير الأعمال والنمو والامتياز <em>بإجابات واضحة.</em>',
@@ -249,14 +249,21 @@ def strip(t):
     return re.sub(r'<[^>]+>', '', t).replace('&amp;', '&')
 
 
+def art_pill(L, cur=False):
+    return f'<a class="pill" href="articles.html"{" aria-current=\"true\"" if cur else ""}{" hreflang=ar" if L["lang"] == "en" else ""}>{ic("book-open")}<span>{L["art_nav"]}</span></a>'
+
+def ft_links(L):
+    return f'<a class="ft-link" href="articles.html">{L["art_nav"]}</a> · <a class="ft-link" href="{L["faq_file"]}">{L["faq_nav"]}</a>'
+
 def page(L):
     wa = f'https://wa.me/{PHONE}?text={quote(L["wa_text"])}'
     links = {'wa': wa, 'mail': f'mailto:{EMAIL}', 'tel': f'tel:+{PHONE}', 'li': LI}
     flip = 'flip'
 
     nav = ''.join(f'<a class="pill" data-nav href="#{k}">{ic(i)}<span>{t}</span></a>' for k, i, t in L['nav'])
-    nav += f'<a class="pill" href="{L["faq_file"]}">{ic("circle-help")}<span>{L["faq_nav"]}</span></a>'
+    nav += art_pill(L) + f'<a class="pill" href="{L["faq_file"]}">{ic("circle-help")}<span>{L["faq_nav"]}</span></a>'
     sheet = ''.join(f'<a href="#{k}">{ic(i)}{t}</a>' for k, i, t in L['nav'])
+    sheet += f'<a href="articles.html">{ic("book-open")}{L["art_nav"]}</a>'
     sheet += f'<a href="{L["faq_file"]}">{ic("circle-help")}{L["faq_nav"]}</a>'
     pillars = ''.join(f'<li>{tile(i, "t32", "acc")}{t}</li>' for i, t in L['pillars'])
     c = L['chips']
@@ -312,7 +319,6 @@ def page(L):
 
     home_faq = [L['faq'][g][2][q] for g, q in HOME_PICK]
     faq = ''.join(f'<details class="rv"><summary><h3>{q}</h3>{ic("plus")}</summary><p>{a}</p></details>' for q, a in home_faq)
-    arts = ''.join(f'<a href="{a["slug"]}.html" lang="ar" dir="rtl">{ic("book-open")}<span>{bidi(a["title"])}</span></a>' for a in ARTICLES)
     pid = D + "/#othman"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "@id": D + "/#website", "url": D + "/", "name": "Othman Altamimi",
@@ -486,7 +492,6 @@ def page(L):
     </div>
     <div class="filters" id="filters" role="group" aria-label="{L["ins_h2"]}"></div>
     <div class="row" id="row">{posts_html(L)}</div>
-    <div class="arts-w"><b>{L["arts_lbl"]}</b><nav class="arts" aria-label="{L["arts_lbl"]}">{arts}</nav></div>
   </div>
   <dialog class="reader" id="reader" aria-labelledby="rdTitle">
     <div class="rd-head"><b id="rdTitle">{L["reader_title"]}</b><button class="iconbtn" id="rdClose" type="button" aria-label="{L["close"]}">{ic("x")}</button></div>
@@ -525,7 +530,7 @@ def page(L):
 <footer>
   <div class="wrap ft">
     <img src="{SIG} loading="lazy" decoding="async" alt="{L["sig_alt"]}">
-    <p>{L["foot"]} · <a class="ft-link" href="{L["faq_file"]}">{L["faq_nav"]}</a></p>
+    <p>{L["foot"]} · {ft_links(L)}</p>
     <nav class="socials" aria-label="{L["ct_h2"]}">{socials}</nav>
     <button class="iconbtn" id="toTop" type="button" aria-label="{L["top"]}">{ic("arrow-up")}</button>
   </div>
@@ -556,7 +561,7 @@ def faq_page(L):
     en_url, ar_url = f'{D}/faq.html', f'{D}/ar-faq.html'
     home = './' if L['lang'] == 'en' else 'ar.html'
     nav = ''.join(f'<a class="pill" href="{home}#{k}">{ic(i)}<span>{t}</span></a>' for k, i, t in L['nav'])
-    nav += f'<a class="pill" href="{L["faq_file"]}" aria-current="true">{ic("circle-help")}<span>{L["faq_nav"]}</span></a>'
+    nav += art_pill(L) + f'<a class="pill" href="{L["faq_file"]}" aria-current="true">{ic("circle-help")}<span>{L["faq_nav"]}</span></a>'
     socials = ''.join(
         f'<a class="iconbtn" href="{links[k]}"{" target=_blank rel=noopener" if k in ("wa", "li") else ""} aria-label="{t}" title="{t}">{ic(i)}</a>'
         for i, t, s_, k, pri in L['chans'])
@@ -645,7 +650,7 @@ def faq_page(L):
 <footer>
   <div class="wrap ft">
     <img src="{SIG} loading="lazy" decoding="async" alt="{L["sig_alt"]}">
-    <p>{L["foot"]} · <a class="ft-link" href="{L["faq_file"]}">{L["faq_nav"]}</a></p>
+    <p>{L["foot"]} · {ft_links(L)}</p>
     <nav class="socials" aria-label="{L["ct_h2"]}">{socials}</nav>
   </div>
 </footer>
@@ -737,7 +742,7 @@ def article_page(a, n):
         f'<a class="iconbtn" href="{links[k]}"{" target=_blank rel=noopener" if k in ("wa", "li") else ""} aria-label="{t}" title="{t}">{ic(i_)}</a>'
         for i_, t, s_, k, pri in L['chans'])
     nav = ''.join(f'<a class="pill" href="ar.html#{k}">{ic(i_)}<span>{t}</span></a>' for k, i_, t in L['nav'])
-    nav += f'<a class="pill" href="{L["faq_file"]}">{ic("circle-help")}<span>{L["faq_nav"]}</span></a>'
+    nav += art_pill(L) + f'<a class="pill" href="{L["faq_file"]}">{ic("circle-help")}<span>{L["faq_nav"]}</span></a>'
     cats = dict(L['txt']['filters'])
     cat = cats.get(tags_[0], '')
     others = [b for b in ARTICLES if b is not a][:3]
@@ -752,7 +757,7 @@ def article_page(a, n):
          "sameAs": li_url},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": D + "/ar.html"},
-            {"@type": "ListItem", "position": 2, "name": "رؤى", "item": D + "/ar.html#insights"},
+            {"@type": "ListItem", "position": 2, "name": "المقالات", "item": D + "/articles.html"},
             {"@type": "ListItem", "position": 3, "name": a["title"], "item": url}]},
         {"@type": "Person", "@id": D + "/#othman", "name": "Othman Altamimi", "alternateName": "عثمان التميمي", "url": D + "/",
          "jobTitle": "Business Development & Franchise Brand Manager", "sameAs": [LI]}]}
@@ -815,7 +820,7 @@ def article_page(a, n):
     <header class="fq-hero art-hero">
       <div class="wrap art-grid">
         <div class="art-head">
-          <nav class="crumbs" aria-label="مسار التنقل"><a href="ar.html">الرئيسية</a><span aria-hidden="true">/</span><a href="ar.html#insights">رؤى</a></nav>
+          <nav class="crumbs" aria-label="مسار التنقل"><a href="ar.html">الرئيسية</a><span aria-hidden="true">/</span><a href="articles.html">المقالات</a></nav>
           <span class="art-cat">{ic(TAG_ICON.get(tags_[0], "lightbulb"))}{cat}</span>
           <h1>{bidi(a["title"])}</h1>
           <div class="art-meta">
@@ -844,7 +849,7 @@ def article_page(a, n):
       </div>
       <div class="wrap">
         <section class="art-more" aria-labelledby="more{n}">
-          <div class="art-more-h"><h2 id="more{n}">مقالات أخرى</h2><a class="more" href="{L["faq_file"]}">{L["faq_nav"]}{ic("arrow-right", "flip")}</a></div>
+          <div class="art-more-h"><h2 id="more{n}">مقالات أخرى</h2><a class="more" href="articles.html">كل المقالات{ic("arrow-right", "flip")}</a></div>
           <div class="art-rels">{rel}</div>
         </section>
       </div>
@@ -854,7 +859,7 @@ def article_page(a, n):
 <footer>
   <div class="wrap ft">
     <img src="{SIG} loading="lazy" decoding="async" alt="{L["sig_alt"]}">
-    <p>{L["foot"]} · <a class="ft-link" href="{L["faq_file"]}">{L["faq_nav"]}</a></p>
+    <p>{L["foot"]} · {ft_links(L)}</p>
     <nav class="socials" aria-label="{L["ct_h2"]}">{socials}</nav>
   </div>
 </footer>
@@ -863,6 +868,60 @@ def article_page(a, n):
 </html>
 '''
 
+
+def articles_page():
+    L = AR
+    url = D + '/articles.html'
+    title = 'مقالات في تطوير الأعمال والاستثمار والامتياز | عثمان التميمي'
+    desc = 'مقالات عثمان التميمي في تطوير الأعمال والتوسع والامتياز التجاري والتقييم المالي والاستثمار، مبنية على خبرة عملية في السوق السعودي.'
+    cats = dict(L['txt']['filters'])
+    cards = ''
+    for a in ARTICLES:
+        tags_, text = _P[a['post']]; d = post_date(a['post'])
+        mins = max(1, round(len(text.split()) / 180))
+        rt = {1: 'قراءة دقيقة', 2: 'قراءة دقيقتين'}.get(mins, f'قراءة {mins} دقائق')
+        cards += (f'<a class="al-card" href="{a["slug"]}.html"><span class="al-top"><span class="tag">{ic(TAG_ICON.get(tags_[0], "lightbulb"))}{cats.get(tags_[0], "")}</span>'
+                  f'<time datetime="{d.isoformat()}">{d.day} {AR_MONTHS[d.month - 1]} {d.year}</time></span>'
+                  f'<h2>{bidi(a["title"])}</h2><p>{bidi(a["desc"])}</p><span class="al-go">{rt}<span>اقرأ المقال{ic("arrow-left")}</span></span></a>')
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "@id": url, "url": url, "name": title, "description": desc, "inLanguage": "ar",
+         "isPartOf": {"@id": D + "/#website"}, "author": {"@id": D + "/#othman"},
+         "mainEntity": {"@type": "ItemList", "itemListElement": [
+             {"@type": "ListItem", "position": n + 1, "url": f'{D}/{a["slug"]}.html', "name": a["title"]} for n, a in enumerate(ARTICLES)]}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": D + "/ar.html"},
+            {"@type": "ListItem", "position": 2, "name": "المقالات", "item": url}]}]}
+    html = article_page(ARTICLES[0], 0)
+    head_end = html.index('<script type="application/ld+json">')
+    head = html[:head_end]
+    a0 = ARTICLES[0]
+    for o, n in [(f'<title>{a0["title"]} | عثمان التميمي</title>', f'<title>{title}</title>'),
+                 (f'content="{a0["title"]}"', f'content="{title}"'), (f'content="{a0["desc"]}"', f'content="{desc}"'),
+                 (f'{D}/{a0["slug"]}.html', url), ('content="article"', 'content="website"')]:
+        head = head.replace(o, n)
+    head = re.sub(r'<meta property="article:[^>]+>\n', '', head)
+    rest = html[head_end:]
+    rest = re.sub(r'<script type="application/ld\+json">.*?</script>', '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('\\', '\\\\') + '</script>', rest, count=1, flags=re.S)
+    rest = rest.replace('<a class="pill" href="articles.html">', '<a class="pill" href="articles.html" aria-current="true">')
+    main = f'''<main id="main">
+  <section class="fq-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="مسار التنقل"><a href="ar.html">الرئيسية</a><span aria-hidden="true">/</span><span aria-current="page">المقالات</span></nav>
+      <h1>مقالات في النمو والاستثمار والامتياز</h1>
+      <p>أفكار عملية من خبرتي في تطوير الأعمال والتوسع وبناء الامتيازات في السوق السعودي.</p>
+    </div>
+  </section>
+  <div class="art-body al-body"><div class="wrap"><div class="al-grid">{cards}</div>
+    <div class="fq-cta"><h2>تبي تطبّق هذا على شركتك؟</h2><a class="btn cta lg" href="https://wa.me/{PHONE}?text={quote(L["wa_text"])}" target="_blank" rel="noopener">{ic("message-circle")}{L["cta"]}</a></div>
+  </div></div>
+</main>'''
+    rest = re.sub(r'<main id="main">.*?</main>', lambda m: main, rest, count=1, flags=re.S)
+    rest = re.sub(r'<script>\(\(\)=>\{const p=document.querySelector\(\'\.art-prog\'\).*?</script>\n', '', rest, flags=re.S)
+    return head + rest
+
+
+(ROOT / 'articles.html').write_text(articles_page(), encoding='utf-8')
+print('wrote articles.html')
 
 for n, a in enumerate(ARTICLES):
     html = article_page(a, n)

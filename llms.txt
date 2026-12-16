@@ -26,6 +26,7 @@
 - [FAQ (Arabic)](https://othman-altamimi.com/ar-faq.html): the same questions in Arabic.
 
 ## Articles (Arabic, by Othman Altamimi)
+All articles: https://othman-altamimi.com/articles.html
 - [معدل العائد الداخلي IRR: هل الربح الأعلى هو الاستثمار الأفضل؟](https://othman-altamimi.com/insights-irr.html): ما هو معدل العائد الداخلي IRR، ولماذا يهم توقيت التدفقات النقدية عند المقارنة بين الفرص الاستثمارية؟ شرح مبسط بمثال من عثمان التميمي.
 - [التقييم المالي Valuation: كم تساوي شركتك فعلًا؟](https://othman-altamimi.com/insights-valuation.html): الفرق بين القيمة والسعر والتقييم، وأشهر طرق تقييم الشركات DCF والشركات المماثلة والصفقات السابقة، والعوامل التي ترفع قيمة الشركة.
 - [الفحص النافي للجهالة Due Diligence: ماذا تفحص قبل أن تستثمر؟](https://othman-altamimi.com/insights-due-diligence.html): الجوانب الخمسة للفحص النافي للجهالة قبل الاستثمار أو الاستحواذ: المالي والقانوني والتشغيلي والتجاري والضريبي، ولماذا قد يغيّر قيمة الصفقة.

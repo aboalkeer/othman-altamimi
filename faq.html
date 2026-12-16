@@ -333,14 +333,20 @@ dialog.reader::backdrop{background:rgba(6,43,46,.6);backdrop-filter:blur(4px)}
 [dir=rtl] .qa p{line-height:1.9}
 .faq :focus-visible{outline-color:var(--dark2)}
 .faq-more{margin-top:18px}
-.arts-w{margin-top:26px}
-.arts-w b{display:block;font-size:14px;margin-bottom:10px}
-.arts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-bdi{white-space:nowrap}
-.arts a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:12px;background:rgba(255,255,255,.12);font-family:"Tajawal","Inter",sans-serif;font-size:14px;font-weight:700;transition:background .25s,color .25s}
-.arts a .i{width:16px;height:16px;color:var(--accent)}
-.arts a:hover{background:#fff;color:var(--ink)}
-.arts a:hover .i{color:var(--dark2)}
+.al-body{padding-top:48px}
+.al-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.al-card{display:flex;flex-direction:column;gap:12px;padding:26px;border-radius:24px;background:var(--tint);color:var(--ink);transition:transform .3s,box-shadow .3s,background .3s}
+.al-card:hover{transform:translateY(-4px);background:#fff;box-shadow:0 18px 40px -20px rgba(6,43,46,.35)}
+.al-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--ink2)}
+.al-top .tag{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--dark);color:#fff;font-weight:700;font-size:12.5px}
+.al-top .tag .i{width:14px;height:14px;color:var(--accent)}
+.al-card h2{font-size:22px;line-height:1.55}
+.al-card p{color:var(--ink2);line-height:1.85;font-size:15.5px;flex:1}
+.al-go{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--ink2);padding-top:12px;border-top:1px solid var(--lineL)}
+.al-go>span{display:inline-flex;align-items:center;gap:6px;color:var(--cta);font-weight:800;font-size:14.5px}
+.al-go .i{width:18px;height:18px;transition:transform .3s}
+.al-card:hover .al-go .i{transform:translateX(-4px)}
+.al-body .fq-cta{margin-top:40px}
 .rd-foot{display:flex;flex-wrap:wrap;gap:10px}
 .btn.soft{background:var(--tint);color:var(--ink)}
 .btn.soft:hover{background:var(--accent)}
@@ -554,8 +560,10 @@ body.show-cta .fab{opacity:1;transform:none;pointer-events:auto}
   .art-rel .tag{flex-basis:100%;max-width:max-content}
   .a-chips{grid-template-columns:1fr}
   .a-take .a-h{font-size:17.5px}
-  .arts{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:0 20px 4px;scrollbar-width:none}
-  .arts a{font-size:13px;flex:none;white-space:nowrap}
+  .al-grid{grid-template-columns:1fr;gap:14px}
+  .al-card{padding:20px}
+  .al-card h2{font-size:19px}
+  .al-body{padding-top:32px}
   .fq-hero p{font-size:16px}
   .fq-jumps{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}
   .fq-jump{flex:none}
@@ -624,7 +632,7 @@ body.show-cta .fab{opacity:1;transform:none;pointer-events:auto}
 <header class="nav" id="nav">
   <div class="wrap nav-in">
     <a class="brand" href="./" aria-label="Home"><img src="assets/signature-white.png" width="732" height="245" alt="Othman Altamimi"></a>
-    <nav class="pills" aria-label="Menu"><a class="pill" href="./#results"><svg class="i" aria-hidden="true"><use href="#i-award"/></svg><span>Results</span></a><a class="pill" href="./#services"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg><span>Services</span></a><a class="pill" href="./#process"><svg class="i" aria-hidden="true"><use href="#i-rocket"/></svg><span>Process</span></a><a class="pill" href="./#experience"><svg class="i" aria-hidden="true"><use href="#i-briefcase"/></svg><span>Experience</span></a><a class="pill" href="./#insights"><svg class="i" aria-hidden="true"><use href="#i-lightbulb"/></svg><span>Insights</span></a><a class="pill" href="./#contact"><svg class="i" aria-hidden="true"><use href="#i-message-circle"/></svg><span>Contact</span></a><a class="pill" href="faq.html" aria-current="true"><svg class="i" aria-hidden="true"><use href="#i-circle-help"/></svg><span>FAQ</span></a></nav>
+    <nav class="pills" aria-label="Menu"><a class="pill" href="./#results"><svg class="i" aria-hidden="true"><use href="#i-award"/></svg><span>Results</span></a><a class="pill" href="./#services"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg><span>Services</span></a><a class="pill" href="./#process"><svg class="i" aria-hidden="true"><use href="#i-rocket"/></svg><span>Process</span></a><a class="pill" href="./#experience"><svg class="i" aria-hidden="true"><use href="#i-briefcase"/></svg><span>Experience</span></a><a class="pill" href="./#insights"><svg class="i" aria-hidden="true"><use href="#i-lightbulb"/></svg><span>Insights</span></a><a class="pill" href="./#contact"><svg class="i" aria-hidden="true"><use href="#i-message-circle"/></svg><span>Contact</span></a><a class="pill" href="articles.html" hreflang=ar><svg class="i" aria-hidden="true"><use href="#i-book-open"/></svg><span>Articles</span></a><a class="pill" href="faq.html" aria-current="true"><svg class="i" aria-hidden="true"><use href="#i-circle-help"/></svg><span>FAQ</span></a></nav>
     <div class="nav-end">
       <a class="iconbtn" href="ar-faq.html" hreflang="ar" lang="ar" aria-label="العربية" title="العربية"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></a>
       <a class="iconbtn fq-home" href="./" aria-label="Home" title="Home"><svg class="i flip" aria-hidden="true"><use href="#i-arrow-left"/></svg></a>
@@ -647,7 +655,7 @@ body.show-cta .fab{opacity:1;transform:none;pointer-events:auto}
 <footer>
   <div class="wrap ft">
     <img src="assets/signature-white.png" width="732" height="245" loading="lazy" decoding="async" alt="Othman Altamimi">
-    <p>© 2026 Othman Altamimi · Riyadh · <a class="ft-link" href="faq.html">FAQ</a></p>
+    <p>© 2026 Othman Altamimi · Riyadh · <a class="ft-link" href="articles.html">Articles</a> · <a class="ft-link" href="faq.html">FAQ</a></p>
     <nav class="socials" aria-label="Let’s talk numbers."><a class="iconbtn" href="https://wa.me/966541741760?text=Hi%20Othman%2C%20I%27d%20like%20to%20book%20a%20consultation." target=_blank rel=noopener aria-label="WhatsApp" title="WhatsApp"><svg class="i" aria-hidden="true"><use href="#i-message-circle"/></svg></a><a class="iconbtn" href="mailto:othmanaltamimi77@gmail.com" aria-label="Email" title="Email"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></a><a class="iconbtn" href="tel:+966541741760" aria-label="Call" title="Call"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></a><a class="iconbtn" href="https://www.linkedin.com/in/othman-altamimi-1358871b8/" target=_blank rel=noopener aria-label="LinkedIn" title="LinkedIn"><svg class="i" aria-hidden="true"><use href="#i-linkedin"/></svg></a></nav>
   </div>
 </footer>
