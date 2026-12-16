@@ -389,6 +389,8 @@ footer{background:var(--deep);padding:24px 0}
 @media (min-width:861px){.ft{padding-inline-end:84px}}
 .ft img{height:28px;width:auto}
 .ft p{font-size:13.5px;color:var(--muted)}
+.ft-link{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.4)}
+.ft-link:hover{text-decoration-color:#fff}
 .socials{display:flex;gap:8px;margin-inline-start:auto}
 .socials .iconbtn:hover{background:var(--cta);border-color:var(--cta);color:#fff}
 .ct-in{flex-direction:column;align-items:center;gap:32px}
@@ -529,7 +531,7 @@ body.show-cta .fab{opacity:1;transform:none;pointer-events:auto}
 <header class="nav" id="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="Othman Altamimi"><img src="assets/signature-white.png" width="732" height="245" alt="Othman Altamimi"></a>
-    <nav class="pills" aria-label="Menu"><a class="pill" data-nav href="#results"><svg class="i" aria-hidden="true"><use href="#i-award"/></svg><span>Results</span></a><a class="pill" data-nav href="#services"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg><span>Services</span></a><a class="pill" data-nav href="#process"><svg class="i" aria-hidden="true"><use href="#i-rocket"/></svg><span>Process</span></a><a class="pill" data-nav href="#experience"><svg class="i" aria-hidden="true"><use href="#i-briefcase"/></svg><span>Experience</span></a><a class="pill" data-nav href="#insights"><svg class="i" aria-hidden="true"><use href="#i-lightbulb"/></svg><span>Insights</span></a><a class="pill" data-nav href="#contact"><svg class="i" aria-hidden="true"><use href="#i-message-circle"/></svg><span>Contact</span></a></nav>
+    <nav class="pills" aria-label="Menu"><a class="pill" data-nav href="#results"><svg class="i" aria-hidden="true"><use href="#i-award"/></svg><span>Results</span></a><a class="pill" data-nav href="#services"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg><span>Services</span></a><a class="pill" data-nav href="#process"><svg class="i" aria-hidden="true"><use href="#i-rocket"/></svg><span>Process</span></a><a class="pill" data-nav href="#experience"><svg class="i" aria-hidden="true"><use href="#i-briefcase"/></svg><span>Experience</span></a><a class="pill" data-nav href="#insights"><svg class="i" aria-hidden="true"><use href="#i-lightbulb"/></svg><span>Insights</span></a><a class="pill" data-nav href="#contact"><svg class="i" aria-hidden="true"><use href="#i-message-circle"/></svg><span>Contact</span></a><a class="pill" href="faq.html"><svg class="i" aria-hidden="true"><use href="#i-circle-help"/></svg><span>FAQ</span></a></nav>
     <div class="nav-end">
       <a class="iconbtn" href="ar.html" hreflang="ar" lang="ar" aria-label="العربية" title="العربية"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></a>
       <button class="iconbtn burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
@@ -540,7 +542,7 @@ body.show-cta .fab{opacity:1;transform:none;pointer-events:auto}
 
 <div class="sheet" id="sheet" hidden>
   <div class="sheet-top"><img src="assets/signature-white.png" width="732" height="245" alt=""><button class="iconbtn" id="sheetClose" type="button" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-  <nav aria-label="Menu"><a href="#results"><svg class="i" aria-hidden="true"><use href="#i-award"/></svg>Results</a><a href="#services"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>Services</a><a href="#process"><svg class="i" aria-hidden="true"><use href="#i-rocket"/></svg>Process</a><a href="#experience"><svg class="i" aria-hidden="true"><use href="#i-briefcase"/></svg>Experience</a><a href="#insights"><svg class="i" aria-hidden="true"><use href="#i-lightbulb"/></svg>Insights</a><a href="#contact"><svg class="i" aria-hidden="true"><use href="#i-message-circle"/></svg>Contact</a></nav>
+  <nav aria-label="Menu"><a href="#results"><svg class="i" aria-hidden="true"><use href="#i-award"/></svg>Results</a><a href="#services"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>Services</a><a href="#process"><svg class="i" aria-hidden="true"><use href="#i-rocket"/></svg>Process</a><a href="#experience"><svg class="i" aria-hidden="true"><use href="#i-briefcase"/></svg>Experience</a><a href="#insights"><svg class="i" aria-hidden="true"><use href="#i-lightbulb"/></svg>Insights</a><a href="#contact"><svg class="i" aria-hidden="true"><use href="#i-message-circle"/></svg>Contact</a><a href="faq.html"><svg class="i" aria-hidden="true"><use href="#i-circle-help"/></svg>FAQ</a></nav>
 </div>
 
 <main id="main">
@@ -661,7 +663,7 @@ body.show-cta .fab{opacity:1;transform:none;pointer-events:auto}
 <footer>
   <div class="wrap ft">
     <img src="assets/signature-white.png" width="732" height="245" loading="lazy" decoding="async" alt="Othman Altamimi">
-    <p>© 2026 Othman Altamimi · Riyadh</p>
+    <p>© 2026 Othman Altamimi · Riyadh · <a class="ft-link" href="faq.html">FAQ</a></p>
     <nav class="socials" aria-label="Let’s talk numbers."><a class="iconbtn" href="https://wa.me/966541741760?text=Hi%20Othman%2C%20I%27d%20like%20to%20book%20a%20consultation." target=_blank rel=noopener aria-label="WhatsApp" title="WhatsApp"><svg class="i" aria-hidden="true"><use href="#i-message-circle"/></svg></a><a class="iconbtn" href="mailto:othmanaltamimi77@gmail.com" aria-label="Email" title="Email"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></a><a class="iconbtn" href="tel:+966541741760" aria-label="Call" title="Call"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></a><a class="iconbtn" href="https://www.linkedin.com/in/othman-altamimi-1358871b8/" target=_blank rel=noopener aria-label="LinkedIn" title="LinkedIn"><svg class="i" aria-hidden="true"><use href="#i-linkedin"/></svg></a></nav>
     <button class="iconbtn" id="toTop" type="button" aria-label="Back to top"><svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
   </div>

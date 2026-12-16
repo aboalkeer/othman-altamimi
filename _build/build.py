@@ -120,7 +120,7 @@ EN = dict(
  ins_h2='Insights on franchising &amp; growth', followers='<span class="num">1,740+</span> followers', follow='Follow', prev='Previous', next='Next',
  reader_title='Othman Altamimi · LinkedIn',
  faq_h2='Frequently asked questions',
- faq=FAQ_EN, faq_file='faq.html', faq_other='ar-faq.html', faq_all='All questions', home='Home',
+ faq=FAQ_EN, faq_nav='FAQ', faq_file='faq.html', faq_other='ar-faq.html', faq_all='All questions', home='Home',
  faq_title='Business Development, Growth &amp; Franchise FAQ | Othman Altamimi',
  faq_desc='Answers on business development, growth plans, B2B distribution, franchising in Saudi Arabia and the numbers investors check, from consultant Othman Altamimi.',
  faq_h1='Business development, growth &amp; franchising <em>questions, answered.</em>',
@@ -187,7 +187,7 @@ AR = dict(
  ins_h2='رؤى في الامتياز والنمو', followers='<span class="num">1,740+</span> متابع', follow='تابِع', prev='السابق', next='التالي',
  reader_title='عثمان التميمي · لينكدإن',
  faq_h2='أسئلة شائعة',
- faq=FAQ_AR, faq_file='ar-faq.html', faq_other='faq.html', faq_all='كل الأسئلة', home='الرئيسية',
+ faq=FAQ_AR, faq_nav='الأسئلة الشائعة', faq_file='ar-faq.html', faq_other='faq.html', faq_all='كل الأسئلة', home='الرئيسية',
  faq_title='أسئلة شائعة عن تطوير الأعمال والنمو والامتياز التجاري | عثمان التميمي',
  faq_desc='إجابات عن تطوير الأعمال وخطط النمو والتوزيع بين الشركات والامتياز التجاري في السعودية والأرقام التي يفحصها المستثمر، من المستشار عثمان التميمي.',
  faq_h1='أسئلة تطوير الأعمال والنمو والامتياز <em>بإجابات واضحة.</em>',
@@ -253,7 +253,9 @@ def page(L):
     flip = 'flip'
 
     nav = ''.join(f'<a class="pill" data-nav href="#{k}">{ic(i)}<span>{t}</span></a>' for k, i, t in L['nav'])
+    nav += f'<a class="pill" href="{L["faq_file"]}">{ic("circle-help")}<span>{L["faq_nav"]}</span></a>'
     sheet = ''.join(f'<a href="#{k}">{ic(i)}{t}</a>' for k, i, t in L['nav'])
+    sheet += f'<a href="{L["faq_file"]}">{ic("circle-help")}{L["faq_nav"]}</a>'
     pillars = ''.join(f'<li>{tile(i, "t32", "acc")}{t}</li>' for i, t in L['pillars'])
     c = L['chips']
     chips = (f'<div class="fchip c1 fl">{tile(c[0][0], "t38")}<div><b class="num">{c[0][1]}</b><small>{c[0][2]}</small></div></div>'
@@ -519,7 +521,7 @@ def page(L):
 <footer>
   <div class="wrap ft">
     <img src="{SIG} loading="lazy" decoding="async" alt="{L["sig_alt"]}">
-    <p>{L["foot"]}</p>
+    <p>{L["foot"]} · <a class="ft-link" href="{L["faq_file"]}">{L["faq_nav"]}</a></p>
     <nav class="socials" aria-label="{L["ct_h2"]}">{socials}</nav>
     <button class="iconbtn" id="toTop" type="button" aria-label="{L["top"]}">{ic("arrow-up")}</button>
   </div>
@@ -549,6 +551,7 @@ def faq_page(L):
     en_url, ar_url = f'{D}/faq.html', f'{D}/ar-faq.html'
     home = './' if L['lang'] == 'en' else 'ar.html'
     nav = ''.join(f'<a class="pill" href="{home}#{k}">{ic(i)}<span>{t}</span></a>' for k, i, t in L['nav'])
+    nav += f'<a class="pill" href="{L["faq_file"]}" aria-current="true">{ic("circle-help")}<span>{L["faq_nav"]}</span></a>'
     socials = ''.join(
         f'<a class="iconbtn" href="{links[k]}"{" target=_blank rel=noopener" if k in ("wa", "li") else ""} aria-label="{t}" title="{t}">{ic(i)}</a>'
         for i, t, s_, k, pri in L['chans'])
@@ -637,7 +640,7 @@ def faq_page(L):
 <footer>
   <div class="wrap ft">
     <img src="{SIG} loading="lazy" decoding="async" alt="{L["sig_alt"]}">
-    <p>{L["foot"]}</p>
+    <p>{L["foot"]} · <a class="ft-link" href="{L["faq_file"]}">{L["faq_nav"]}</a></p>
     <nav class="socials" aria-label="{L["ct_h2"]}">{socials}</nav>
   </div>
 </footer>

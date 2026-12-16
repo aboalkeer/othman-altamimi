@@ -345,6 +345,8 @@ footer{background:var(--deep);padding:24px 0}
 @media (min-width:861px){.ft{padding-inline-end:84px}}
 .ft img{height:28px;width:auto}
 .ft p{font-size:13.5px;color:var(--muted)}
+.ft-link{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.4)}
+.ft-link:hover{text-decoration-color:#fff}
 .socials{display:flex;gap:8px;margin-inline-start:auto}
 .socials .iconbtn:hover{background:var(--cta);border-color:var(--cta);color:#fff}
 .ct-in{flex-direction:column;align-items:center;gap:32px}
