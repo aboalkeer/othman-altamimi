@@ -16,4 +16,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://othman-altamimi.com/"/>
     <image:image><image:loc>https://othman-altamimi.com/assets/othman.png</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://othman-altamimi.com/faq.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://othman-altamimi.com/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://othman-altamimi.com/ar-faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://othman-altamimi.com/faq.html"/>
+  </url>
+  <url>
+    <loc>https://othman-altamimi.com/ar-faq.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://othman-altamimi.com/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://othman-altamimi.com/ar-faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://othman-altamimi.com/faq.html"/>
+  </url>
 </urlset>

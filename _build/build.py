@@ -4,6 +4,7 @@ Run:  python _build/build.py      (from the project folder)
 """
 import json, re, pathlib
 from urllib.parse import quote
+from faq_content import FAQ_EN, FAQ_AR, HOME_PICK
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 B = ROOT / '_build'
@@ -119,18 +120,12 @@ EN = dict(
  ins_h2='Insights on franchising &amp; growth', followers='<span class="num">1,740+</span> followers', follow='Follow', prev='Previous', next='Next',
  reader_title='Othman Altamimi · LinkedIn',
  faq_h2='Frequently asked questions',
- faq=[('Who is Othman Altamimi?',
-       'Othman Altamimi is a business development and franchise consultant based in Riyadh, Saudi Arabia. Since November 2024 he has led business development and franchising at Best Shield, where he built a retail network from zero to 350+ points of sale across Saudi Arabia and 22+ in the GCC, delivered +22% company growth and signed 10+ franchises in the first year, and built a team of 25+. He holds an MBA (2025) and has 9+ years of experience in the Saudi market.'),
-      ('What services does Othman offer?',
-       'Business development strategy, building a business development department, B2B partnerships and distribution, franchise development, marketing strategy and campaigns, and sales systems and CRM. He works through a single strategy session, a defined project, or ongoing advisory.'),
-      ('How do I turn my business into a franchise in Saudi Arabia?',
-       'Start from a proven, profitable unit. Document the operation in manuals and brand standards, build a franchise financial model (fees, royalties, investment and payback for the franchisee), and register the franchise with the Ministry of Commerce as the Saudi Franchise Law requires. Then recruit, train and support franchisees with clear KPIs.'),
-      ('What numbers do investors look at before investing in a franchise?',
-       'Revenue growth, gross margin, EBITDA, cash flow, payback period and return on invested capital (ROIC). Othman tests every growth decision against these numbers so the plan is ready for investors.'),
-      ('How does a consultation with Othman work?',
-       'Three steps: diagnose the market, business model and current numbers; build a plan in numbers with targets, unit economics and payback; then execute and track with partners, the team, KPIs and a monthly review.'),
-      ('How can I book a consultation?',
-       'Send a WhatsApp message to +966 54 174 1760, email othmanaltamimi77@gmail.com, or use the quick note form on this page.')],
+ faq=FAQ_EN, faq_file='faq.html', faq_other='ar-faq.html', faq_all='All questions', home='Home',
+ faq_title='Business Development, Growth &amp; Franchise FAQ | Othman Altamimi',
+ faq_desc='Answers on business development, growth plans, B2B distribution, franchising in Saudi Arabia and the numbers investors check, from consultant Othman Altamimi.',
+ faq_h1='Business development, growth &amp; franchising <em>questions, answered.</em>',
+ faq_lead='Straight answers on business development, growth, distribution, franchising in Saudi Arabia and the numbers investors check.',
+ faq_cta_h='Have a question that isn’t here?', faq_cta='Ask Othman on WhatsApp',
  ct_h2='Let’s talk numbers.',
  chans=[('message-circle', 'WhatsApp', 'Fastest reply', 'wa', True), ('mail', 'Email', EMAIL, 'mail', False),
         ('phone', 'Call', '+966 541 741 760', 'tel', False), ('linkedin', 'LinkedIn', 'Othman Altamimi', 'li', False)],
@@ -192,18 +187,12 @@ AR = dict(
  ins_h2='رؤى في الامتياز والنمو', followers='<span class="num">1,740+</span> متابع', follow='تابِع', prev='السابق', next='التالي',
  reader_title='عثمان التميمي · لينكدإن',
  faq_h2='أسئلة شائعة',
- faq=[('من هو عثمان التميمي؟',
-       'عثمان التميمي مستشار تطوير أعمال وامتياز تجاري مقيم في الرياض. يقود منذ نوفمبر 2024 تطوير الأعمال والامتياز التجاري في بست شيلد، حيث بنى شبكة بيع من الصفر إلى أكثر من 350 نقطة بيع في المملكة وأكثر من 22 نقطة بيع في دول الخليج، وحقق نموًا بنسبة 22% للشركة وأكثر من 10 فروع امتياز في السنة الأولى، وبنى فريقًا من أكثر من 25 شخصًا. حاصل على ماجستير إدارة الأعمال (2025) ولديه أكثر من 9 سنوات من الخبرة في السوق السعودي.'),
-      ('ما الخدمات التي يقدمها عثمان؟',
-       'استراتيجية تطوير الأعمال، وتأسيس إدارة تطوير الأعمال، والشراكات وقنوات التوزيع، وتطوير الامتياز التجاري، واستراتيجية التسويق والحملات، وأنظمة المبيعات وCRM. ويعمل عبر جلسة استراتيجية، أو مشروع محدد، أو استشارات مستمرة.'),
-      ('كيف أحوّل نشاطي إلى امتياز تجاري في السعودية؟',
-       'ابدأ من فرع ناجح ومربح. وثّق التشغيل في أدلة ومعايير للعلامة، وابنِ نموذجًا ماليًا للامتياز يشمل الرسوم والإتاوات واستثمار صاحب الامتياز وفترة الاسترداد، وسجّل الامتياز لدى وزارة التجارة كما يشترط نظام الامتياز التجاري. بعدها استقطب أصحاب الامتياز ودرّبهم وتابعهم بمؤشرات أداء واضحة.'),
-      ('ما الأرقام التي ينظر إليها المستثمر قبل الاستثمار في امتياز تجاري؟',
-       'نمو الإيرادات، وهامش الربح، وEBITDA، والتدفق النقدي، وفترة الاسترداد، والعائد على رأس المال المستثمر (ROIC). ويختبر عثمان كل قرار نمو بهذه الأرقام لتكون الخطة جاهزة للمستثمرين.'),
-      ('كيف تتم الاستشارة مع عثمان؟',
-       'ثلاث خطوات: تشخيص السوق ونموذج العمل والأرقام الحالية، ثم خطة بالأرقام تشمل الأهداف واقتصاديات الوحدة وفترة الاسترداد، ثم التنفيذ والمتابعة مع الشركاء والفريق والمؤشرات ومراجعة شهرية.'),
-      ('كيف أحجز استشارة؟',
-       'أرسل رسالة واتساب إلى ‎+966 54 174 1760، أو راسله على othmanaltamimi77@gmail.com، أو استخدم نموذج الرسالة السريعة في هذه الصفحة.')],
+ faq=FAQ_AR, faq_file='ar-faq.html', faq_other='faq.html', faq_all='كل الأسئلة', home='الرئيسية',
+ faq_title='أسئلة شائعة عن تطوير الأعمال والنمو والامتياز التجاري | عثمان التميمي',
+ faq_desc='إجابات عن تطوير الأعمال وخطط النمو والتوزيع بين الشركات والامتياز التجاري في السعودية والأرقام التي يفحصها المستثمر، من المستشار عثمان التميمي.',
+ faq_h1='أسئلة تطوير الأعمال والنمو والامتياز <em>بإجابات واضحة.</em>',
+ faq_lead='إجابات مباشرة عن تطوير الأعمال والنمو والتوزيع والامتياز التجاري في السعودية والأرقام التي يفحصها المستثمر.',
+ faq_cta_h='عندك سؤال غير موجود هنا؟', faq_cta='اسأل عثمان على واتساب',
  ct_h2='لنتحدث بالأرقام.',
  chans=[('message-circle', 'واتساب', 'أسرع رد', 'wa', True), ('mail', 'البريد', EMAIL, 'mail', False),
         ('phone', 'اتصال', '+966 541 741 760', 'tel', False), ('linkedin', 'لينكدإن', 'عثمان التميمي', 'li', False)],
@@ -317,8 +306,8 @@ def page(L):
         f'<button type="button" class="topic" data-topic="{t}" aria-pressed="{"true" if n == 0 else "false"}">{ic(i)}{t}</button>'
         for n, (i, t) in enumerate(L['topics']))
 
-    faq = ''.join(f'<details class="rv"{" open" if n == 0 else ""}><summary><h3>{q}</h3>{ic("plus")}</summary><p>{a}</p></details>'
-                  for n, (q, a) in enumerate(L['faq']))
+    home_faq = [L['faq'][g][2][q] for g, q in HOME_PICK]
+    faq = ''.join(f'<details class="rv"><summary><h3>{q}</h3>{ic("plus")}</summary><p>{a}</p></details>' for q, a in home_faq)
     pid = D + "/#othman"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "@id": D + "/#website", "url": D + "/", "name": "Othman Altamimi",
@@ -342,7 +331,7 @@ def page(L):
          "knowsAbout": ["Business Development", "Franchising", "Franchise Consulting", "B2B Distribution", "Retail Expansion",
                         "Market Expansion in Saudi Arabia", "Investor Relations", "Financial Analysis", "Marketing Strategy", "CRM"]},
         {"@type": "FAQPage", "@id": L["self_url"] + "#faq", "inLanguage": L["lang"], "isPartOf": {"@id": L["self_url"] + "#webpage"},
-         "mainEntity": [{"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in L["faq"]]}]}
+         "mainEntity": [{"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in home_faq]}]}
 
     return f'''<!doctype html>
 <html lang="{L["lang"]}" dir="{L["dir"]}">
@@ -504,6 +493,7 @@ def page(L):
   <div class="wrap faq-in">
     <div class="sec-head rv">{tile("circle-help", "t48", "drk")}<h2 class="h2">{L["faq_h2"]}</h2></div>
     <div class="qa">{faq}</div>
+    <a class="more faq-more" href="{L["faq_file"]}">{L["faq_all"]}{ic("arrow-right", flip)}</a>
   </div>
 </section>
 
@@ -550,6 +540,116 @@ window.TXT = {json.dumps(L["txt"], ensure_ascii=False)};
 </html>
 '''
 
+
+
+def faq_page(L):
+    wa = f'https://wa.me/{PHONE}?text={quote(L["wa_text"])}'
+    links = {'wa': wa, 'mail': f'mailto:{EMAIL}', 'tel': f'tel:+{PHONE}', 'li': LI}
+    self_url = f'{D}/{L["faq_file"]}'
+    en_url, ar_url = f'{D}/faq.html', f'{D}/ar-faq.html'
+    home = './' if L['lang'] == 'en' else 'ar.html'
+    nav = ''.join(f'<a class="pill" href="{home}#{k}">{ic(i)}<span>{t}</span></a>' for k, i, t in L['nav'])
+    socials = ''.join(
+        f'<a class="iconbtn" href="{links[k]}"{" target=_blank rel=noopener" if k in ("wa", "li") else ""} aria-label="{t}" title="{t}">{ic(i)}</a>'
+        for i, t, s_, k, pri in L['chans'])
+    jump = ''.join(f'<a class="fq-jump" href="#g{n}">{ic(i)}{t}</a>' for n, (i, t, _) in enumerate(L['faq']))
+    groups = ''.join(
+        f'<section class="fq-group" id="g{n}"><h2>{tile(i, "t40", "drk")}{t}</h2><div class="qa">'
+        + ''.join(f'<details{" open" if n == 0 and m == 0 else ""}><summary><h3>{q}</h3>{ic("plus")}</summary><p>{a}</p></details>' for m, (q, a) in enumerate(qs))
+        + '</div></section>' for n, (i, t, qs) in enumerate(L['faq']))
+    allq = [qa for _, _, qs in L['faq'] for qa in qs]
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "FAQPage", "@id": self_url + "#faq", "url": self_url, "name": strip(L["faq_title"]), "description": strip(L["faq_desc"]),
+         "inLanguage": L["lang"], "isPartOf": {"@id": D + "/#website"}, "author": {"@id": D + "/#othman"}, "dateModified": MODIFIED,
+         "mainEntity": [{"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in allq]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": L["home"], "item": L["self_url"]},
+            {"@type": "ListItem", "position": 2, "name": strip(L["faq_h2"]), "item": self_url}]},
+        {"@type": "Person", "@id": D + "/#othman", "name": "Othman Altamimi", "alternateName": "عثمان التميمي", "url": D + "/", "sameAs": [LI]}]}
+    return f'''<!doctype html>
+<html lang="{L["lang"]}" dir="{L["dir"]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{L["faq_title"]}</title>
+<meta name="description" content="{L["faq_desc"]}">
+<meta name="author" content="Othman Altamimi">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:site_name" content="Othman Altamimi">
+<meta property="og:title" content="{L["faq_title"]}">
+<meta property="og:description" content="{L["faq_desc"]}">
+<meta property="og:locale" content="{L["locale"]}">
+<meta property="og:locale:alternate" content="{L["alt_locale"]}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{self_url}">
+<meta property="og:image" content="{D}/assets/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{L["og_alt"]}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{L["faq_title"]}">
+<meta name="twitter:description" content="{L["faq_desc"]}">
+<meta name="twitter:image" content="{D}/assets/og-image.jpg">
+<meta name="theme-color" content="#0e4c50">
+<link rel="canonical" href="{self_url}">
+<link rel="alternate" hreflang="en" href="{en_url}">
+<link rel="alternate" hreflang="ar" href="{ar_url}">
+<link rel="alternate" hreflang="x-default" href="{en_url}">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<style>
+{CSS}
+</style>
+</head>
+<body class="is-scrolled fq-page">
+{SPRITE}
+<a class="skip" href="#main">{L["skip"]}</a>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="{home}" aria-label="{L["home"]}"><img src="{SIG} alt="{L["sig_alt"]}"></a>
+    <nav class="pills" aria-label="{L["menu"]}">{nav}</nav>
+    <div class="nav-end">
+      <a class="iconbtn" href="{L["faq_other"]}" hreflang="{L["other_lang"]}" lang="{L["other_lang"]}" aria-label="{L["other_label"]}" title="{L["other_label"]}">{ic("globe")}</a>
+      <a class="iconbtn fq-home" href="{home}" aria-label="{L["home"]}" title="{L["home"]}">{ic("arrow-left", "flip")}</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="fq-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{home}">{L["home"]}</a><span aria-hidden="true">/</span><span aria-current="page">{L["faq_h2"]}</span></nav>
+      <h1>{L["faq_h1"]}</h1>
+      <p>{L["faq_lead"]}</p>
+      <div class="fq-jumps">{jump}</div>
+    </div>
+  </section>
+  <div class="faq fq-body"><div class="wrap faq-in">{groups}
+    <div class="fq-cta"><h2>{L["faq_cta_h"]}</h2><a class="btn cta lg" href="{wa}" target="_blank" rel="noopener">{ic("message-circle")}{L["faq_cta"]}</a></div>
+  </div></div>
+</main>
+<footer>
+  <div class="wrap ft">
+    <img src="{SIG} loading="lazy" decoding="async" alt="{L["sig_alt"]}">
+    <p>{L["foot"]}</p>
+    <nav class="socials" aria-label="{L["ct_h2"]}">{socials}</nav>
+  </div>
+</footer>
+</body>
+</html>
+'''
+
+
+for L in (EN, AR):
+    html = faq_page(L)
+    (ROOT / L['faq_file']).write_text(html, encoding='utf-8')
+    print('wrote', L['faq_file'], len(html), 'bytes')
 
 for L in (EN, AR):
     html = page(L)

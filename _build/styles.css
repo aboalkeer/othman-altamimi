@@ -293,6 +293,24 @@ dialog.reader::backdrop{background:rgba(6,43,46,.6);backdrop-filter:blur(4px)}
 [dir=rtl] .qa summary h3{letter-spacing:0;line-height:1.5}
 [dir=rtl] .qa p{line-height:1.9}
 .faq :focus-visible{outline-color:var(--dark2)}
+.faq-more{margin-top:18px}
+.fq-hero{padding:72px 0 56px}
+.fq-hero h1{font-size:clamp(30px,5vw,56px);max-width:16ch;text-wrap:balance}
+.fq-hero h1 em{font-style:normal;color:var(--accent)}
+.fq-hero p{margin-top:16px;font-size:18px;max-width:52ch;color:var(--muted)}
+.crumbs{display:flex;gap:8px;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:20px}
+.crumbs a:hover{color:#fff}
+.fq-jumps{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.fq-jump{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.14);font-weight:700;font-size:14px;transition:background .25s,color .25s}
+.fq-jump .i{width:18px;height:18px}
+.fq-jump:hover{background:#fff;color:var(--ink)}
+.fq-body{padding:72px 0 88px}
+.fq-group{padding:0;scroll-margin-top:88px}
+.fq-group+.fq-group{margin-top:48px}
+.fq-group h2{display:flex;align-items:center;gap:14px;font-size:26px;margin-bottom:18px}
+.fq-cta{margin-top:56px;padding:32px;border-radius:24px;background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.fq-cta h2{font-size:24px}
+.fq-page .fq-home{display:grid}
 .contact{background:var(--dark)}
 .ct-in{display:flex;gap:48px;align-items:flex-start}
 .ct-left{flex:1}
@@ -397,6 +415,14 @@ body.show-cta .fab{opacity:1;transform:none;pointer-events:auto}
   .rstep .st{display:none}
   .rstep h3{font-size:22px}
   .rstep p{font-size:15px}
+  .fq-hero{padding:44px 0 36px}
+  .fq-hero p{font-size:16px}
+  .fq-jumps{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}
+  .fq-jump{flex:none}
+  .fq-body{padding:44px 0 64px}
+  .fq-group h2{font-size:21px}
+  .fq-cta{padding:24px;flex-direction:column;align-items:stretch;text-align:center}
+  .fq-cta h2{font-size:20px}
   .qa summary{padding:16px 18px}
   .qa summary h3{font-size:16.5px}
   .qa summary .i{width:32px;height:32px;padding:7px}

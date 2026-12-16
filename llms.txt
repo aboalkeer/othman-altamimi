@@ -22,6 +22,8 @@
 ## Pages
 - [Website (English)](https://othman-altamimi.com/): results, services, process, experience, LinkedIn insights and FAQ.
 - [Website (Arabic)](https://othman-altamimi.com/ar.html): the same content in Arabic.
+- [FAQ (English)](https://othman-altamimi.com/faq.html): 20 answers on business development, growth and expansion, franchising in Saudi Arabia and investor numbers.
+- [FAQ (Arabic)](https://othman-altamimi.com/ar-faq.html): the same questions in Arabic.
 
 ## Contact
 - WhatsApp / phone: +966 54 174 1760
