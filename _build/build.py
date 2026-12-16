@@ -22,6 +22,8 @@ LI = 'https://www.linkedin.com/in/othman-altamimi-1358871b8/'
 
 # ---------------------------------------------------------------- icons (Lucide)
 ICONS = {
+ 'circle-help': '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+ 'plus': '<path d="M5 12h14"/><path d="M12 5v14"/>',
  'award': '<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',
  'target': '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
  'rocket': '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
@@ -77,6 +79,7 @@ EN = dict(
  nav=[('results', 'award', 'Results'), ('services', 'target', 'Services'), ('process', 'rocket', 'Process'),
       ('experience', 'briefcase', 'Experience'), ('insights', 'lightbulb', 'Insights'), ('contact', 'message-circle', 'Contact')],
  sig_alt='Othman Altamimi', eyebrow='Riyadh · Business Development &amp; Franchise',
+ h1_pre='Othman Altamimi, franchise and business development consultant in Riyadh: ',
  h1='Scale your brand across Saudi Arabia <em>by the numbers.</em>',
  pillars=[('layers', 'Franchising'), ('link', 'B2B distribution'), ('bar-chart-3', 'Investor-grade numbers')],
  cta='Book a consultation', wa_text="Hi Othman, I'd like to book a consultation.",
@@ -113,8 +116,21 @@ EN = dict(
         ('target', '2017 — 2019', 'Marketing Specialist', 'Hroofy Agency', '', False),
         ('pen-line', '2016 — 2017', 'Creative Writer &amp; Marketer', 'EKKAH Production', '', False)],
  minis=[('350+', 'POS'), ('+22%', 'Growth'), ('25+', 'Team'), ('10+', 'Franchises')],
- ins_h2='Insights', followers='<span class="num">1,740+</span> followers', follow='Follow', prev='Previous', next='Next',
+ ins_h2='Insights on franchising &amp; growth', followers='<span class="num">1,740+</span> followers', follow='Follow', prev='Previous', next='Next',
  reader_title='Othman Altamimi · LinkedIn',
+ faq_h2='Frequently asked questions',
+ faq=[('Who is Othman Altamimi?',
+       'Othman Altamimi is a business development and franchise consultant based in Riyadh, Saudi Arabia. Since November 2024 he has led business development and franchising at Best Shield, where he built a retail network from zero to 350+ points of sale across Saudi Arabia and 22+ in the GCC, delivered +22% company growth and signed 10+ franchises in the first year, and built a team of 25+. He holds an MBA (2025) and has 9+ years of experience in the Saudi market.'),
+      ('What services does Othman offer?',
+       'Business development strategy, building a business development department, B2B partnerships and distribution, franchise development, marketing strategy and campaigns, and sales systems and CRM. He works through a single strategy session, a defined project, or ongoing advisory.'),
+      ('How do I turn my business into a franchise in Saudi Arabia?',
+       'Start from a proven, profitable unit. Document the operation in manuals and brand standards, build a franchise financial model (fees, royalties, investment and payback for the franchisee), and register the franchise with the Ministry of Commerce as the Saudi Franchise Law requires. Then recruit, train and support franchisees with clear KPIs.'),
+      ('What numbers do investors look at before investing in a franchise?',
+       'Revenue growth, gross margin, EBITDA, cash flow, payback period and return on invested capital (ROIC). Othman tests every growth decision against these numbers so the plan is ready for investors.'),
+      ('How does a consultation with Othman work?',
+       'Three steps: diagnose the market, business model and current numbers; build a plan in numbers with targets, unit economics and payback; then execute and track with partners, the team, KPIs and a monthly review.'),
+      ('How can I book a consultation?',
+       'Send a WhatsApp message to +966 54 174 1760, email othmanaltamimi77@gmail.com, or use the quick note form on this page.')],
  ct_h2='Let’s talk numbers.',
  chans=[('message-circle', 'WhatsApp', 'Fastest reply', 'wa', True), ('mail', 'Email', EMAIL, 'mail', False),
         ('phone', 'Call', '+966 541 741 760', 'tel', False), ('linkedin', 'LinkedIn', 'Othman Altamimi', 'li', False)],
@@ -136,6 +152,7 @@ AR = dict(
  nav=[('results', 'award', 'الإنجازات'), ('services', 'target', 'الخدمات'), ('process', 'rocket', 'المنهجية'),
       ('experience', 'briefcase', 'الخبرات'), ('insights', 'lightbulb', 'رؤى'), ('contact', 'message-circle', 'تواصل')],
  sig_alt='عثمان التميمي', eyebrow='الرياض · تطوير الأعمال والامتياز التجاري',
+ h1_pre='عثمان التميمي، مستشار تطوير الأعمال والامتياز التجاري في الرياض: ',
  h1='أساعد علامتك التجارية على التوسع في المملكة <em>بلغة الأرقام.</em>',
  pillars=[('layers', 'الامتياز التجاري'), ('link', 'التوزيع بين الشركات'), ('bar-chart-3', 'أرقام بمعايير المستثمرين')],
  cta='احجز استشارة', wa_text='مرحبًا عثمان، أرغب بحجز استشارة.',
@@ -172,8 +189,21 @@ AR = dict(
         ('target', '2017 — 2019', 'أخصائي تسويق', 'وكالة حروفي', '', False),
         ('pen-line', '2016 — 2017', 'كاتب إبداعي ومسوّق', 'عكّة للإنتاج', '', False)],
  minis=[('350+', 'نقطة بيع'), ('+22%', 'نمو'), ('25+', 'فريق'), ('10+', 'فروع امتياز')],
- ins_h2='رؤى', followers='<span class="num">1,740+</span> متابع', follow='تابِع', prev='السابق', next='التالي',
+ ins_h2='رؤى في الامتياز والنمو', followers='<span class="num">1,740+</span> متابع', follow='تابِع', prev='السابق', next='التالي',
  reader_title='عثمان التميمي · لينكدإن',
+ faq_h2='أسئلة شائعة',
+ faq=[('من هو عثمان التميمي؟',
+       'عثمان التميمي مستشار تطوير أعمال وامتياز تجاري مقيم في الرياض. يقود منذ نوفمبر 2024 تطوير الأعمال والامتياز التجاري في بست شيلد، حيث بنى شبكة بيع من الصفر إلى أكثر من 350 نقطة بيع في المملكة وأكثر من 22 نقطة بيع في دول الخليج، وحقق نموًا بنسبة 22% للشركة وأكثر من 10 فروع امتياز في السنة الأولى، وبنى فريقًا من أكثر من 25 شخصًا. حاصل على ماجستير إدارة الأعمال (2025) ولديه أكثر من 9 سنوات من الخبرة في السوق السعودي.'),
+      ('ما الخدمات التي يقدمها عثمان؟',
+       'استراتيجية تطوير الأعمال، وتأسيس إدارة تطوير الأعمال، والشراكات وقنوات التوزيع، وتطوير الامتياز التجاري، واستراتيجية التسويق والحملات، وأنظمة المبيعات وCRM. ويعمل عبر جلسة استراتيجية، أو مشروع محدد، أو استشارات مستمرة.'),
+      ('كيف أحوّل نشاطي إلى امتياز تجاري في السعودية؟',
+       'ابدأ من فرع ناجح ومربح. وثّق التشغيل في أدلة ومعايير للعلامة، وابنِ نموذجًا ماليًا للامتياز يشمل الرسوم والإتاوات واستثمار صاحب الامتياز وفترة الاسترداد، وسجّل الامتياز لدى وزارة التجارة كما يشترط نظام الامتياز التجاري. بعدها استقطب أصحاب الامتياز ودرّبهم وتابعهم بمؤشرات أداء واضحة.'),
+      ('ما الأرقام التي ينظر إليها المستثمر قبل الاستثمار في امتياز تجاري؟',
+       'نمو الإيرادات، وهامش الربح، وEBITDA، والتدفق النقدي، وفترة الاسترداد، والعائد على رأس المال المستثمر (ROIC). ويختبر عثمان كل قرار نمو بهذه الأرقام لتكون الخطة جاهزة للمستثمرين.'),
+      ('كيف تتم الاستشارة مع عثمان؟',
+       'ثلاث خطوات: تشخيص السوق ونموذج العمل والأرقام الحالية، ثم خطة بالأرقام تشمل الأهداف واقتصاديات الوحدة وفترة الاسترداد، ثم التنفيذ والمتابعة مع الشركاء والفريق والمؤشرات ومراجعة شهرية.'),
+      ('كيف أحجز استشارة؟',
+       'أرسل رسالة واتساب إلى ‎+966 54 174 1760، أو راسله على othmanaltamimi77@gmail.com، أو استخدم نموذج الرسالة السريعة في هذه الصفحة.')],
  ct_h2='لنتحدث بالأرقام.',
  chans=[('message-circle', 'واتساب', 'أسرع رد', 'wa', True), ('mail', 'البريد', EMAIL, 'mail', False),
         ('phone', 'اتصال', '+966 541 741 760', 'tel', False), ('linkedin', 'لينكدإن', 'عثمان التميمي', 'li', False)],
@@ -193,6 +223,35 @@ LOGO_ALT = {'bestshield': 'Best Shield', 'tamakun': 'Tamakun', 'shabah': 'Shabah
 
 def stat(v):
     return ic('check') if v == '__check__' else f'<span class="num">{v}</span>'
+
+
+TAG_ICON = {'series': 'plane', 'franchise': 'layers', 'finance': 'bar-chart-3', 'growth': 'lightbulb', 'bestshield': 'award'}
+_P = [(re.findall(r'"([^"]+)"', t), x) for t, x in re.findall(r'\{tags:\[(.*?)\],\s*text:`(.*?)`\}', POSTS, re.S)]
+_U = re.findall(r'"((?:share|ugcPost):\d+)"', POSTS.split('POST_URNS', 1)[1])
+assert len(_P) == len(_U), (len(_P), len(_U))
+
+def esc(t):
+    return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+
+def post_meta(text, i):
+    lines = [x.strip() for x in text.split('\n') if x.strip()]
+    title, num = lines[0], f'{i + 1:02d}'
+    if re.search('مطور أعمال في إجازة', lines[0]):
+        m = re.search(r'الحلقة\s*(\d+)', lines[0]); num = '0' + m.group(1) if m else '00'
+        if len(lines) > 1 and not lines[1].startswith('#'): title = lines[1]
+    return re.sub(r'#[^\s#]+', '', title).strip(), num
+
+def posts_html(L):
+    lbls = dict(L['txt']['filters']); out = []
+    for i, (tags, text) in enumerate(_P):
+        title, num = post_meta(text, i)
+        body = ''.join(f'<p>{esc(x.strip())}</p>' for x in text.split('\n') if x.strip())
+        url = f'https://www.linkedin.com/feed/update/urn:li:{_U[i]}/'
+        out.append(f'<article class="icard v{i % 3}"><div class="icard-top">{tile(TAG_ICON.get(tags[0], "lightbulb"), "t46")}'
+                   f'<span class="ghost num">{num}</span></div><h3 class="ttl" dir="rtl" lang="ar">{esc(title)}</h3>'
+                   f'<div class="pre" dir="rtl" lang="ar">{body}</div><div class="icard-foot"><span class="tag">{lbls.get(tags[0], "")}</span>'
+                   f'<a class="ext" href="{url}" target="_blank" rel="noopener" aria-label="{L["txt"]["onLinkedIn"]}">{ic("arrow-up-right", "flip")}</a></div></article>')
+    return ''.join(out)
 
 
 def strip(t):
@@ -258,6 +317,8 @@ def page(L):
         f'<button type="button" class="topic" data-topic="{t}" aria-pressed="{"true" if n == 0 else "false"}">{ic(i)}{t}</button>'
         for n, (i, t) in enumerate(L['topics']))
 
+    faq = ''.join(f'<details class="rv"{" open" if n == 0 else ""}><summary><h3>{q}</h3>{ic("plus")}</summary><p>{a}</p></details>'
+                  for n, (q, a) in enumerate(L['faq']))
     pid = D + "/#othman"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "@id": D + "/#website", "url": D + "/", "name": "Othman Altamimi",
@@ -279,7 +340,9 @@ def page(L):
          "hasCredential": [{"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "MBA"},
                            {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "B.Sc. Information Technology"}],
          "knowsAbout": ["Business Development", "Franchising", "Franchise Consulting", "B2B Distribution", "Retail Expansion",
-                        "Market Expansion in Saudi Arabia", "Investor Relations", "Financial Analysis", "Marketing Strategy", "CRM"]}]}
+                        "Market Expansion in Saudi Arabia", "Investor Relations", "Financial Analysis", "Marketing Strategy", "CRM"]},
+        {"@type": "FAQPage", "@id": L["self_url"] + "#faq", "inLanguage": L["lang"], "isPartOf": {"@id": L["self_url"] + "#webpage"},
+         "mainEntity": [{"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in L["faq"]]}]}
 
     return f'''<!doctype html>
 <html lang="{L["lang"]}" dir="{L["dir"]}">
@@ -319,7 +382,7 @@ def page(L):
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preload" as="image" href="assets/othman.png" fetchpriority="high">
+<link rel="preload" as="image" href="assets/othman.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -355,13 +418,13 @@ def page(L):
   <div class="wrap hero-in">
     <div class="hero-txt">
       <div class="sig in"><video id="heroSig" src="assets/signature.mp4" muted autoplay playsinline webkit-playsinline disablepictureinpicture preload="auto" aria-hidden="true"></video><img src="{SIG} alt="{L["sig_alt"]}"></div>
-      <h1 class="in d1">{L["h1"]}</h1>
+      <h1 class="in d1"><span class="sr">{L["h1_pre"]}</span>{L["h1"]}</h1>
       <ul class="pillars in d2">{pillars}</ul>
       <a class="btn cta lg pulse in d3" id="heroCta" href="{wa}" target="_blank" rel="noopener">{ic("message-circle")}{L["cta"]}</a>
     </div>
     <div class="hero-vis in d2" aria-hidden="false">
       <div class="panel"></div><span class="ring" aria-hidden="true"></span>
-      <img class="portrait" src="assets/othman.png" alt="{L["portrait_alt"]}" width="487" height="647" fetchpriority="high">
+      <picture><source type="image/webp" srcset="assets/othman.webp"><img class="portrait" src="assets/othman.png" alt="{L["portrait_alt"]}" width="487" height="647" fetchpriority="high"></picture>
       {chips}
     </div>
   </div>
@@ -428,13 +491,20 @@ def page(L):
       </div>
     </div>
     <div class="filters" id="filters" role="group" aria-label="{L["ins_h2"]}"></div>
-    <div class="row" id="row"></div>
+    <div class="row" id="row">{posts_html(L)}</div>
   </div>
   <dialog class="reader" id="reader" aria-labelledby="rdTitle">
     <div class="rd-head"><b id="rdTitle">{L["reader_title"]}</b><button class="iconbtn" id="rdClose" type="button" aria-label="{L["close"]}">{ic("x")}</button></div>
     <div class="rd-body" id="rdBody" dir="auto" lang="ar"></div>
     <div class="rd-foot"><a class="btn cta" id="rdLink" href="#" target="_blank" rel="noopener">{ic("linkedin")}{L["view_li"]}</a></div>
   </dialog>
+</section>
+
+<section class="faq" id="faq" data-sec="faq">
+  <div class="wrap faq-in">
+    <div class="sec-head rv">{tile("circle-help", "t48", "drk")}<h2 class="h2">{L["faq_h2"]}</h2></div>
+    <div class="qa">{faq}</div>
+  </div>
 </section>
 
 <section class="contact" id="contact" data-sec="contact">
