@@ -1,3 +1,4 @@
+import re
 """Builds index.html (EN) and ar.html (AR) from one template.
 Run:  python _build/build.py      (from the project folder)
 """
@@ -10,6 +11,12 @@ CSS = (B / 'styles.css').read_text(encoding='utf-8')
 JS = (B / 'app.js').read_text(encoding='utf-8')
 POSTS = (B / 'posts.js').read_text(encoding='utf-8')
 D = 'https://othman-altamimi.com'
+IMG_SZ = {'alarabi': (218, 200), 'alshareef-partners': (202, 200), 'bestshield': (685, 200), 'joria': (69, 200), 'kivahan': (225, 200), 'shabah': (565, 200), 'tamakun': (559, 200), 'signature-white': (732, 245)}
+def wh(n):
+    w, h = IMG_SZ[n]
+    return f' width="{w}" height="{h}"'
+SIG = 'assets/signature-white.png"' + wh('signature-white')
+MODIFIED = '2026-12-16'
 PHONE, EMAIL = '966541741760', 'othmanaltamimi77@gmail.com'
 LI = 'https://www.linkedin.com/in/othman-altamimi-1358871b8/'
 
@@ -63,10 +70,10 @@ def tile(name, size='t40', tone=''):
 # ---------------------------------------------------------------- content
 EN = dict(
  lang='en', dir='ltr', file='index.html', other='ar.html', other_lang='ar', other_label='العربية', self_url=D + '/',
- title='Othman Altamimi | Business Development &amp; Franchise',
- desc='Othman Altamimi — business development &amp; franchise consultant in Riyadh. Helps brands scale across Saudi Arabia through franchising and B2B distribution. Built a business from 0 to 350+ points of sale in Saudi Arabia, plus 22+ across the GCC.',
+ title='Othman Altamimi | Franchise &amp; Business Development Consultant',
+ desc='Othman Altamimi is a franchise and business development consultant in Riyadh who helps brands scale across Saudi Arabia, with 350+ points of sale from zero.',
  og_desc='I help brands scale across Saudi Arabia through franchising and B2B distribution — with the numbers investors trust.',
- locale='en_US', skip='Skip to content', menu='Menu', close='Close',
+ locale='en_US', alt_locale='ar_SA', og_alt='Othman Altamimi, business development and franchise consultant in Riyadh', skip='Skip to content', menu='Menu', close='Close',
  nav=[('results', 'award', 'Results'), ('services', 'target', 'Services'), ('process', 'rocket', 'Process'),
       ('experience', 'briefcase', 'Experience'), ('insights', 'lightbulb', 'Insights'), ('contact', 'message-circle', 'Contact')],
  sig_alt='Othman Altamimi', eyebrow='Riyadh · Business Development &amp; Franchise',
@@ -122,10 +129,10 @@ EN = dict(
 
 AR = dict(
  lang='ar', dir='rtl', file='ar.html', other='./', other_lang='en', other_label='English', self_url=D + '/ar.html',
- title='عثمان التميمي | تطوير الأعمال والامتياز التجاري',
- desc='عثمان التميمي — مستشار تطوير أعمال وامتياز تجاري في الرياض. يساعد العلامات التجارية على التوسع في المملكة عبر الامتياز التجاري والتوزيع بين الشركات. بنى نشاطًا تجاريًا من الصفر إلى أكثر من 350 نقطة بيع في المملكة وأكثر من 22 نقطة في دول الخليج.',
+ title='عثمان التميمي | مستشار تطوير الأعمال والامتياز التجاري',
+ desc='عثمان التميمي، مستشار تطوير الأعمال والامتياز التجاري في الرياض. يساعد العلامات التجارية على التوسع في السعودية، وبنى أكثر من 350 نقطة بيع من الصفر.',
  og_desc='أساعد العلامات التجارية على التوسع في المملكة عبر الامتياز التجاري والتوزيع — بأرقام يثق بها المستثمرون.',
- locale='ar_SA', skip='انتقل إلى المحتوى', menu='القائمة', close='إغلاق',
+ locale='ar_SA', alt_locale='en_US', og_alt='عثمان التميمي، مستشار تطوير الأعمال والامتياز التجاري في الرياض', skip='انتقل إلى المحتوى', menu='القائمة', close='إغلاق',
  nav=[('results', 'award', 'الإنجازات'), ('services', 'target', 'الخدمات'), ('process', 'rocket', 'المنهجية'),
       ('experience', 'briefcase', 'الخبرات'), ('insights', 'lightbulb', 'رؤى'), ('contact', 'message-circle', 'تواصل')],
  sig_alt='عثمان التميمي', eyebrow='الرياض · تطوير الأعمال والامتياز التجاري',
@@ -188,6 +195,10 @@ def stat(v):
     return ic('check') if v == '__check__' else f'<span class="num">{v}</span>'
 
 
+def strip(t):
+    return re.sub(r'<[^>]+>', '', t).replace('&amp;', '&')
+
+
 def page(L):
     wa = f'https://wa.me/{PHONE}?text={quote(L["wa_text"])}'
     links = {'wa': wa, 'mail': f'mailto:{EMAIL}', 'tel': f'tel:+{PHONE}', 'li': LI}
@@ -200,8 +211,8 @@ def page(L):
     chips = (f'<div class="fchip c1 fl">{tile(c[0][0], "t38")}<div><b class="num">{c[0][1]}</b><small>{c[0][2]}</small></div></div>'
              f'<div class="fchip c2 fl2">{tile(c[1][0], "t38")}<div><b class="num">{c[1][1]}</b><small>{c[1][2]}</small></div></div>'
              f'<div class="fchip c3 fl">{tile(c[2][0], "t38")}<div><b>{c[2][1]}</b><small>{c[2][2]}</small></div></div>')
-    logo_imgs = ''.join(f'<img class="{cl}" src="assets/logos/{n}.png" alt="{LOGO_ALT[n]}">' for n, cl in LOGOS)
-    logo_dup = ''.join(f'<img class="{cl}" src="assets/logos/{n}.png" alt="" aria-hidden="true">' for n, cl in LOGOS)
+    logo_imgs = ''.join(f'<img class="{cl}" src="assets/logos/{n}.png" alt="{LOGO_ALT[n]}"{wh(n)} decoding="async">' for n, cl in LOGOS)
+    logo_dup = ''.join(f'<img class="{cl}" src="assets/logos/{n}.png" alt="" aria-hidden="true"{wh(n)} loading="lazy" decoding="async">' for n, cl in LOGOS)
 
     slides = ''.join(
         f'<div class="slide">{tile(i, "t64", "acc")}<div><div class="big num">{stat(s)}</div><p>{t}</p></div></div>'
@@ -231,7 +242,7 @@ def page(L):
         lg = ''
         if logo:
             sq = '' if logo == 'bestshield' else ' sq'
-            lg = f'<img class="rlogo{sq}" src="assets/logos/{logo}.png" alt="{LOGO_ALT[logo]}">'
+            lg = f'<img class="rlogo{sq}" src="assets/logos/{logo}.png" alt="{LOGO_ALT[logo]}"{wh(logo)} loading="lazy" decoding="async">'
         roles += (f'<li class="role rv{" now" if now else ""}"><span class="dot">{ic(i)}</span><div class="rcard">'
                   f'<div class="rtop"><div><span class="date">{when}</span><h3>{role}</h3><h4>{org}</h4></div>{lg}</div>'
                   f'{f"<div class=minis>{minis}</div>" if now else ""}</div></li>')
@@ -247,13 +258,28 @@ def page(L):
         f'<button type="button" class="topic" data-topic="{t}" aria-pressed="{"true" if n == 0 else "false"}">{ic(i)}{t}</button>'
         for n, (i, t) in enumerate(L['topics']))
 
-    ld = {"@context": "https://schema.org", "@type": "Person", "name": "Othman Altamimi", "alternateName": "عثمان التميمي",
-          "url": D + "/", "image": D + "/assets/othman.png", "jobTitle": "Business Development & Franchise Brand Manager",
-          "worksFor": {"@type": "Organization", "name": "Best Shield"},
-          "address": {"@type": "PostalAddress", "addressLocality": "Riyadh", "addressCountry": "SA"},
-          "email": "mailto:" + EMAIL, "sameAs": [LI],
-          "alumniOf": ["Entrepreneurship & Business University", "Arab Open University"],
-          "knowsAbout": ["Business Development", "Franchising", "B2B Partnerships", "Market Expansion", "Marketing Strategy", "CRM"]}
+    pid = D + "/#othman"
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "@id": D + "/#website", "url": D + "/", "name": "Othman Altamimi",
+         "alternateName": "عثمان التميمي", "inLanguage": ["en", "ar"], "publisher": {"@id": pid}},
+        {"@type": "ProfilePage", "@id": L["self_url"] + "#webpage", "url": L["self_url"], "name": strip(L["title"]),
+         "description": strip(L["desc"]), "inLanguage": L["lang"], "isPartOf": {"@id": D + "/#website"},
+         "mainEntity": {"@id": pid}, "dateModified": MODIFIED,
+         "primaryImageOfPage": {"@type": "ImageObject", "url": D + "/assets/og-image.jpg", "width": 1200, "height": 630}},
+        {"@type": "Person", "@id": pid, "name": "Othman Altamimi", "alternateName": "عثمان التميمي",
+         "url": D + "/", "description": strip(L["desc"]),
+         "image": {"@type": "ImageObject", "url": D + "/assets/othman.png", "width": 487, "height": 647},
+         "jobTitle": "Business Development & Franchise Brand Manager",
+         "worksFor": {"@type": "Organization", "name": "Best Shield"},
+         "address": {"@type": "PostalAddress", "addressLocality": "Riyadh", "addressCountry": "SA"},
+         "email": "mailto:" + EMAIL, "telephone": "+" + PHONE, "sameAs": [LI],
+         "knowsLanguage": ["ar", "en"],
+         "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Entrepreneurship & Business University"},
+                      {"@type": "CollegeOrUniversity", "name": "Arab Open University"}],
+         "hasCredential": [{"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "MBA"},
+                           {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "B.Sc. Information Technology"}],
+         "knowsAbout": ["Business Development", "Franchising", "Franchise Consulting", "B2B Distribution", "Retail Expansion",
+                        "Market Expansion in Saudi Arabia", "Investor Relations", "Financial Analysis", "Marketing Strategy", "CRM"]}]}
 
     return f'''<!doctype html>
 <html lang="{L["lang"]}" dir="{L["dir"]}">
@@ -262,16 +288,28 @@ def page(L):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{L["title"]}</title>
 <meta name="description" content="{L["desc"]}">
+<meta name="author" content="Othman Altamimi">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:site_name" content="Othman Altamimi">
 <meta property="og:title" content="{L["title"]}">
 <meta property="og:description" content="{L["og_desc"]}">
 <meta property="og:locale" content="{L["locale"]}">
-<meta property="og:type" content="website">
+<meta property="og:locale:alternate" content="{L["alt_locale"]}">
+<meta property="og:type" content="profile">
+<meta property="profile:first_name" content="Othman">
+<meta property="profile:last_name" content="Altamimi">
 <meta property="og:url" content="{L["self_url"]}">
 <meta property="og:image" content="{D}/assets/og-image.jpg">
+<meta property="og:image:secure_url" content="{D}/assets/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{L["og_alt"]}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{L["title"]}">
+<meta name="twitter:description" content="{L["og_desc"]}">
 <meta name="twitter:image" content="{D}/assets/og-image.jpg">
+<meta name="twitter:image:alt" content="{L["og_alt"]}">
 <meta name="theme-color" content="#0e4c50">
 <link rel="canonical" href="{L["self_url"]}">
 <link rel="alternate" hreflang="en" href="{D}/">
@@ -281,6 +319,7 @@ def page(L):
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
+<link rel="preload" as="image" href="assets/othman.png" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -295,7 +334,7 @@ def page(L):
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="{L["sig_alt"]}"><img src="assets/signature-white.png" alt="{L["sig_alt"]}"></a>
+    <a class="brand" href="#top" aria-label="{L["sig_alt"]}"><img src="{SIG} alt="{L["sig_alt"]}"></a>
     <nav class="pills" aria-label="{L["menu"]}">{nav}</nav>
     <div class="nav-end">
       <a class="iconbtn" href="{L["other"]}" hreflang="{L["other_lang"]}" lang="{L["other_lang"]}" aria-label="{L["other_label"]}" title="{L["other_label"]}">{ic("globe")}</a>
@@ -306,7 +345,7 @@ def page(L):
 </header>
 
 <div class="sheet" id="sheet" hidden>
-  <div class="sheet-top"><img src="assets/signature-white.png" alt=""><button class="iconbtn" id="sheetClose" type="button" aria-label="{L["close"]}">{ic("x")}</button></div>
+  <div class="sheet-top"><img src="{SIG} alt=""><button class="iconbtn" id="sheetClose" type="button" aria-label="{L["close"]}">{ic("x")}</button></div>
   <nav aria-label="{L["menu"]}">{sheet}</nav>
 </div>
 
@@ -315,14 +354,14 @@ def page(L):
   <span class="sentinel" data-top></span>
   <div class="wrap hero-in">
     <div class="hero-txt">
-      <div class="sig in"><video id="heroSig" src="assets/signature.mp4" muted playsinline preload="auto" aria-hidden="true"></video><img src="assets/signature-white.png" alt="{L["sig_alt"]}"></div>
+      <div class="sig in"><video id="heroSig" src="assets/signature.mp4" muted playsinline preload="auto" aria-hidden="true"></video><img src="{SIG} alt="{L["sig_alt"]}"></div>
       <h1 class="in d1">{L["h1"]}</h1>
       <ul class="pillars in d2">{pillars}</ul>
       <a class="btn cta lg pulse in d3" id="heroCta" href="{wa}" target="_blank" rel="noopener">{ic("message-circle")}{L["cta"]}</a>
     </div>
     <div class="hero-vis in d2" aria-hidden="false">
       <div class="panel"></div><span class="ring" aria-hidden="true"></span>
-      <img class="portrait" src="assets/othman.png" alt="{L["portrait_alt"]}" width="487" height="647">
+      <img class="portrait" src="assets/othman.png" alt="{L["portrait_alt"]}" width="487" height="647" fetchpriority="high">
       {chips}
     </div>
   </div>
@@ -419,7 +458,7 @@ def page(L):
 
 <footer>
   <div class="wrap ft">
-    <img src="assets/signature-white.png" alt="{L["sig_alt"]}">
+    <img src="{SIG} loading="lazy" decoding="async" alt="{L["sig_alt"]}">
     <p>{L["foot"]}</p>
     <nav class="socials" aria-label="{L["ct_h2"]}">{socials}</nav>
     <button class="iconbtn" id="toTop" type="button" aria-label="{L["top"]}">{ic("arrow-up")}</button>
