@@ -1,3 +1,4 @@
+import os
 import re
 """Builds index.html (EN) and ar.html (AR) from one template.
 Run:  python _build/build.py      (from the project folder)
@@ -21,6 +22,15 @@ def wh(n):
     return f' width="{w}" height="{h}"'
 SIG = 'assets/signature-white.png"' + wh('signature-white')
 MODIFIED = '2026-12-16'
+# Umami Cloud website id (visitor statistics, https://cloud.umami.is). Empty = no tracking code on the site.
+UMAMI_ID = os.environ.get('UMAMI_ID', '')
+# Counts contact clicks by name only. Never sends what a visitor types in the form.
+TRACK = '' if not UMAMI_ID else '''<script defer src="https://cloud.umami.is/script.js" data-website-id="''' + UMAMI_ID + '''" data-domains="othman-altamimi.com"></script>
+<script>(()=>{const t=n=>{try{window.umami&&umami.track(n)}catch(e){}};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.href;
+h.startsWith('https://wa.me/')?t('whatsapp'):h.startsWith('tel:')?t('call'):h.startsWith('mailto:')?t('email'):h.includes('linkedin.com/')&&t('linkedin')});
+document.addEventListener('submit',e=>{if(e.target.id==='noteForm')t('whatsapp-form')})})()</script>
+'''
 PHONE, EMAIL = '966541741760', 'othmanaltamimi77@gmail.com'
 LI = 'https://www.linkedin.com/in/othman-altamimi-1358871b8/'
 
@@ -552,7 +562,7 @@ window.ARTS = {json.dumps({a['post']: a['slug'] + '.html' for a in ARTICLES})};
 {POSTS}
 {JS}
 </script>
-</body>
+{TRACK}</body>
 </html>
 '''
 
@@ -661,7 +671,7 @@ def faq_page(L):
     <nav class="socials" aria-label="{L["ct_h2"]}">{socials}</nav>
   </div>
 </footer>
-</body>
+{TRACK}</body>
 </html>
 '''
 
@@ -776,8 +786,16 @@ def extra_html(slug):
             f'<div class="x-rel">{rel}</div><p class="x-note">{NOTE}</p></section>')
 
 
+def ltr_head(h):
+    """Keeps names like 7-Eleven in order in link previews and browser tabs (invisible left-to-right mark)."""
+    fix = lambda m: m.group(0).replace('7-Eleven', '\u200e7-Eleven\u200e')
+    h = re.sub(r'<title>.*?</title>', fix, h, count=1)
+    return re.sub(r'<meta (?:name="(?:description|twitter:[a-z:]+)"|property="og:[a-z:]+") content="[^"]*"', fix, h)
+
+
 def article_page(a, n):
     L = AR
+    share = f'{D}/assets/share/{a["slug"][9:]}.jpg'
     i = a['post']; tags_, text = _P[i]
     url = f'{D}/{a["slug"]}.html'
     li_url = f'https://www.linkedin.com/feed/update/urn:li:{_U[i]}/'
@@ -803,7 +821,7 @@ def article_page(a, n):
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BlogPosting", "@id": url + "#article", "headline": a["title"], "description": a["desc"], "inLanguage": "ar",
          "datePublished": d.isoformat(), "dateModified": updated, "url": url, "mainEntityOfPage": url,
-         "image": D + "/assets/og-image.jpg", "wordCount": len(text.split()) + extra_words(a["slug"]),
+         "image": share, "wordCount": len(text.split()) + extra_words(a["slug"]),
          "keywords": [h.lstrip('#').replace('_', ' ') for h in htags],
          "author": {"@id": D + "/#othman"}, "publisher": {"@id": D + "/#othman"}, "isPartOf": {"@id": D + "/#website"},
          "sameAs": li_url},
@@ -833,15 +851,15 @@ def article_page(a, n):
 <meta property="article:published_time" content="{d.isoformat()}">
 <meta property="article:author" content="{D}/ar.html">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{D}/assets/og-image.jpg">
+<meta property="og:image" content="{share}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{L["og_alt"]}">
+<meta property="og:image:alt" content="{esc(a["title"])} - عثمان التميمي">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{a["title"]}">
 <meta name="twitter:description" content="{a["desc"]}">
-<meta name="twitter:image" content="{D}/assets/og-image.jpg">
+<meta name="twitter:image" content="{share}">
 <meta name="theme-color" content="#0e4c50">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
@@ -924,7 +942,7 @@ def article_page(a, n):
   </div>
 </footer>
 <script>(()=>{{const p=document.querySelector('.art-prog');const f=()=>{{const h=document.documentElement;p.style.transform='scaleX('+Math.min(1,h.scrollTop/((h.scrollHeight-h.clientHeight)||1))+')'}};addEventListener('scroll',f,{{passive:true}});f()}})();</script>
-</body>
+{TRACK}</body>
 </html>
 '''
 
@@ -951,6 +969,9 @@ def articles_page():
             {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": D + "/ar.html"},
             {"@type": "ListItem", "position": 2, "name": "المقالات", "item": url}]}]}
     html = article_page(ARTICLES[0], 0)
+    # built from an article page: put the general share image back
+    html = re.sub(r'(<meta (?:property|name)="(?:og|twitter):image" content=")[^"]*', rf'\g<1>{D}/assets/og-image.jpg', html)
+    html = re.sub(r'(<meta property="og:image:alt" content=")[^"]*', lambda m: m.group(1) + AR['og_alt'], html)
     head_end = html.index('<script type="application/ld+json">')
     head = html[:head_end]
     a0 = ARTICLES[0]
@@ -984,7 +1005,7 @@ def articles_page():
 print('wrote articles.html')
 
 for n, a in enumerate(ARTICLES):
-    html = article_page(a, n)
+    html = ltr_head(article_page(a, n))
     (ROOT / (a['slug'] + '.html')).write_text(html, encoding='utf-8')
     print('wrote', a['slug'] + '.html', len(html), 'bytes')
 
