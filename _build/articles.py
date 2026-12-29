@@ -2,22 +2,22 @@
 # post = index in posts.js (0 = newest). Dates come from the LinkedIn post id.
 
 ARTICLES = [
-    dict(post=4, slug='insights-irr', seo='معدل العائد الداخلي IRR: معناه وطريقة حسابه بمثال',
+    dict(post=7, slug='insights-irr', seo='معدل العائد الداخلي IRR: معناه وطريقة حسابه بمثال',
          title='معدل العائد الداخلي IRR: هل الربح الأعلى هو الاستثمار الأفضل؟',
          desc='ما معنى معدل العائد الداخلي IRR؟ طريقة حسابه في Excel خطوة بخطوة، والفرق بينه وبين ROI وNPV، ومتى يخدعك عند المقارنة بين فرصتين.'),
-    dict(post=3, slug='insights-valuation', seo='ما معنى Valuation؟ التقييم المالي للشركات بمثال',
+    dict(post=6, slug='insights-valuation', seo='ما معنى Valuation؟ التقييم المالي للشركات بمثال',
          title='التقييم المالي Valuation: كم تساوي شركتك فعلًا؟',
          desc='ما معنى Valuation بالعربي؟ الفرق بين القيمة والسعر، وثلاث طرق لتقييم الشركات ومتى تناسبك كل طريقة، ومثال محسوب من الأرباح إلى حصة الملاك.'),
-    dict(post=2, slug='insights-due-diligence', seo='معنى Due Diligence بالعربي: الفحص النافي للجهالة',
+    dict(post=5, slug='insights-due-diligence', seo='معنى Due Diligence بالعربي: الفحص النافي للجهالة',
          title='الفحص النافي للجهالة Due Diligence: ماذا تفحص قبل أن تستثمر؟',
          desc='ما معنى Due Diligence؟ قائمة فحص من خمسة جوانب بالمستندات وعلامات الخطر، وخطوات الفحص، ومثال يوضح كيف يخفّض الفحص سعر الصفقة.'),
-    dict(post=11, slug='insights-growth-quality',
+    dict(post=14, slug='insights-growth-quality',
          title='أخطر رقم في الشركة: عندما يخدعك نمو المبيعات',
          desc='نمو المبيعات 40% قد يخفي ارتفاع تكلفة اكتساب العميل وتراجع الولاء. كيف تقرأ جودة النمو واستدامته بدل الاحتفال بالرقم وحده.'),
-    dict(post=0, slug='insights-2027',
+    dict(post=3, slug='insights-2027',
          title='في 2027: لماذا قد تخسر الشركات بسبب نجاحها القديم؟',
          desc='الميزة التنافسية لها عمر افتراضي. لماذا قد تحتاج الشركات في 2027 إلى الربحية بدل التوسع، وقوة النموذج بدل عدد الفروع.'),
-    dict(post=7, slug='insights-7-eleven',
+    dict(post=10, slug='insights-7-eleven',
          title='ماذا تعلّمت من 7-Eleven عن التوسع والامتياز التجاري؟',
          desc='من بانكوك إلى طوكيو: ثلاثة دروس من 7-Eleven في التوسع التجاري والامتياز، ولماذا التوسع الناجح تكرار لمنظومة لا للفروع فقط.'),
 ]

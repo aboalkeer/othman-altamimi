@@ -130,7 +130,7 @@ EN = dict(
         ('target', '2017 — 2019', 'Marketing Specialist', 'Hroofy Agency', '', False),
         ('pen-line', '2016 — 2017', 'Creative Writer &amp; Marketer', 'EKKAH Production', '', False)],
  minis=[('350+', 'POS'), ('+22%', 'Growth'), ('25+', 'Team'), ('10+', 'Franchises')],
- ins_h2='Insights on franchising &amp; growth', followers='<span class="num">1,740+</span> followers', follow='Follow', prev='Previous', next='Next',
+ ins_h2='Insights on franchising &amp; growth', followers='<span class="num">1,770+</span> followers', follow='Follow', prev='Previous', next='Next',
  reader_title='Othman Altamimi · LinkedIn',
  faq_h2='Frequently asked questions',
  art_nav='Articles', read_art='Read as an article', faq=FAQ_EN, faq_nav='FAQ', faq_file='faq.html', faq_other='ar-faq.html', faq_all='All questions', home='Home',
@@ -197,7 +197,7 @@ AR = dict(
         ('target', '2017 — 2019', 'أخصائي تسويق', 'وكالة حروفي', '', False),
         ('pen-line', '2016 — 2017', 'كاتب إبداعي ومسوّق', 'عكّة للإنتاج', '', False)],
  minis=[('350+', 'نقطة بيع'), ('+22%', 'نمو'), ('25+', 'فريق'), ('10+', 'فروع امتياز')],
- ins_h2='رؤى في الامتياز والنمو', followers='<span class="num">1,740+</span> متابع', follow='تابِع', prev='السابق', next='التالي',
+ ins_h2='رؤى في الامتياز والنمو', followers='<span class="num">1,770+</span> متابع', follow='تابِع', prev='السابق', next='التالي',
  reader_title='عثمان التميمي · لينكدإن',
  faq_h2='أسئلة شائعة',
  art_nav='المقالات', read_art='اقرأه كمقال', faq=FAQ_AR, faq_nav='الأسئلة الشائعة', faq_file='ar-faq.html', faq_other='faq.html', faq_all='كل الأسئلة', home='الرئيسية',
@@ -229,7 +229,7 @@ def stat(v):
 
 TAG_ICON = {'series': 'plane', 'franchise': 'layers', 'finance': 'bar-chart-3', 'growth': 'lightbulb', 'bestshield': 'award'}
 _P = [(re.findall(r'"([^"]+)"', t), x) for t, x in re.findall(r'\{tags:\[(.*?)\],\s*text:`(.*?)`\}', POSTS, re.S)]
-_U = re.findall(r'"((?:share|ugcPost):\d+)"', POSTS.split('POST_URNS', 1)[1])
+_U = re.findall(r'"((?:share|ugcPost|activity):\d+)"', POSTS.split('POST_URNS', 1)[1])
 assert len(_P) == len(_U), (len(_P), len(_U))
 
 def esc(t):
