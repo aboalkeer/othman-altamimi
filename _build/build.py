@@ -6,6 +6,7 @@ import json, re, pathlib
 from urllib.parse import quote
 from faq_content import FAQ_EN, FAQ_AR, HOME_PICK
 from articles import ARTICLES
+from article_extra import EXTRA, NOTE
 import datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -733,14 +734,56 @@ def post_body(text):
     head = f'<span class="a-series">{E(series)}</span>' if series else ''
     return head + ''.join(out), tags
 
+def extra_words(slug):
+    x = EXTRA.get(slug)
+    if not x: return 0
+    flat = lambda v: ' '.join(flat(i) for i in v) if isinstance(v, (list, tuple)) else str(v)
+    return len(flat([x['blocks'], x['faq']]).split())
+
+def read_time(a):
+    mins = max(1, round((len(_P[a['post']][1].split()) + extra_words(a['slug'])) / 180))
+    return {1: 'قراءة دقيقة', 2: 'قراءة دقيقتين'}.get(mins, f'قراءة {mins} دقائق')
+
+def extra_html(slug):
+    """Added explanation under the post. Never mixed with the post text."""
+    x = EXTRA.get(slug)
+    if not x: return ''
+    def E(t):
+        t = bidi(esc(t))
+        return re.sub(r'(=IRR\(A1:A4\)|(?<!\d)-100000)', r'<bdi class="code">\1</bdi>', t)
+    def li(t):
+        m = re.match(r'^([^:]{1,32}:)\s+(.+)$', t)
+        return f'<li><b>{E(m.group(1))}</b> <span>{E(m.group(2))}</span></li>' if m else f'<li><span>{E(t)}</span></li>'
+    out = []
+    for blk in x['blocks']:
+        k = blk[0]
+        if k == 'h': out.append(f'<h3 class="a-h" id="{blk[1]}">{E(blk[2])}</h3>')
+        elif k == 'p': out.append(f'<p>{E(blk[1])}</p>')
+        elif k == 'ul': out.append('<ul class="a-ul">' + ''.join(li(t) for t in blk[1]) + '</ul>')
+        elif k == 'ol': out.append('<ol class="a-ol">' + ''.join(f'<li><span>{E(t)}</span></li>' for t in blk[1]) + '</ol>')
+        elif k == 'note': out.append(f'<div class="a-note"><b>{E(blk[1])}</b><p>{E(blk[2])}</p></div>')
+        elif k == 'table':
+            h = blk[1]
+            w = ' w' if max(len(c) for r in blk[2] for c in r[1:]) > 22 else ''
+            out.append(f'<table class="a-tb{w}"><thead><tr>' + ''.join(f'<th scope="col">{E(c)}</th>' if c else '<td></td>' for c in h) + '</tr></thead><tbody>'
+                       + ''.join(f'<tr><th scope="row">{E(r[0])}</th>' + ''.join(f'<td data-l="{E(h[i + 1])}">{E(c)}</td>' for i, c in enumerate(r[1:])) + '</tr>' for r in blk[2]) + '</tbody></table>')
+    toc = ''.join(f'<a href="#{b_[1]}">{E(b_[2])}</a>' for b_ in x['blocks'] if b_[0] == 'h') + '<a href="#qa">أسئلة شائعة</a>'
+    qa = ''.join(f'<details><summary><h4>{E(q)}</h4>{ic("plus")}</summary><p>{E(t)}</p></details>' for q, t in x['faq'])
+    rel = ''.join(f'<a class="more" href="{u}.html">{t}{ic("arrow-right", "flip")}</a>' for u, t in x['related'])
+    return (f'<section class="art-x" id="explain" aria-labelledby="xh"><div class="x-head"><span class="x-lab">{ic("book-open")}شرح موسّع</span>'
+            f'<h2 id="xh">افهمها أكثر، بالأمثلة والأرقام</h2><p>{x["intro"]}</p><nav class="x-toc" aria-label="محتويات الشرح">{toc}</nav></div>'
+            f'<div class="art-text">{"".join(out)}<h3 class="a-h" id="qa">أسئلة شائعة</h3></div><div class="qa">{qa}</div>'
+            f'<div class="x-rel">{rel}</div><p class="x-note">{NOTE}</p></section>')
+
+
 def article_page(a, n):
     L = AR
     i = a['post']; tags_, text = _P[i]
     url = f'{D}/{a["slug"]}.html'
     li_url = f'https://www.linkedin.com/feed/update/urn:li:{_U[i]}/'
     d = post_date(i); d_ar = f'{d.day} {AR_MONTHS[d.month - 1]} {d.year}'
-    mins = max(1, round(len(text.split()) / 180))
-    rt = {1: 'قراءة دقيقة', 2: 'قراءة دقيقتين'}.get(mins, f'قراءة {mins} دقائق')
+    rt = read_time(a)
+    xtra = EXTRA.get(a['slug']); updated = xtra['updated'] if xtra else MODIFIED
     body, htags = post_body(text)
     seo_t = a.get('seo') or a['title']
     if len(seo_t) + 16 <= 60: seo_t += ' | عثمان التميمي'
@@ -756,10 +799,11 @@ def article_page(a, n):
     others = [b for b in ARTICLES if b is not a][:3]
     rel = ''.join(f'<a class="art-rel" href="{b["slug"]}.html"><span class="tag">{cats.get(_P[b["post"]][0][0], "")}</span><b>{bidi(b["title"])}</b>{ic("arrow-left")}</a>' for b in others)
     ht = ''.join(f'<span>{esc(h)}</span>' for h in htags)
+    jump = f'<a class="x-jump" href="#explain">{ic("book-open")}انتقل إلى الشرح الموسّع</a>' if xtra else ''
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BlogPosting", "@id": url + "#article", "headline": a["title"], "description": a["desc"], "inLanguage": "ar",
-         "datePublished": d.isoformat(), "dateModified": MODIFIED, "url": url, "mainEntityOfPage": url,
-         "image": D + "/assets/og-image.jpg", "wordCount": len(text.split()),
+         "datePublished": d.isoformat(), "dateModified": updated, "url": url, "mainEntityOfPage": url,
+         "image": D + "/assets/og-image.jpg", "wordCount": len(text.split()) + extra_words(a["slug"]),
          "keywords": [h.lstrip('#').replace('_', ' ') for h in htags],
          "author": {"@id": D + "/#othman"}, "publisher": {"@id": D + "/#othman"}, "isPartOf": {"@id": D + "/#website"},
          "sameAs": li_url},
@@ -769,6 +813,9 @@ def article_page(a, n):
             {"@type": "ListItem", "position": 3, "name": a["title"], "item": url}]},
         {"@type": "Person", "@id": D + "/#othman", "name": "Othman Altamimi", "alternateName": "عثمان التميمي", "url": D + "/",
          "jobTitle": "Business Development & Franchise Brand Manager", "sameAs": [LI]}]}
+    if xtra:
+        ld["@graph"].append({"@type": "FAQPage", "@id": url + "#qa", "inLanguage": "ar", "isPartOf": {"@id": url + "#article"},
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": t}} for q, t in xtra['faq']]})
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -838,6 +885,7 @@ def article_page(a, n):
             <picture><source type="image/webp" srcset="assets/othman.webp"><img src="assets/othman.png" alt="" width="487" height="647"></picture>
             <div><b>عثمان التميمي</b><span><time datetime="{d.isoformat()}">{d_ar}</time> · {rt}</span></div>
           </div>
+          {jump}
         </div>
       </div>
     </header>
@@ -847,6 +895,7 @@ def article_page(a, n):
           <div class="art-text">{body}</div>
           <div class="art-tags">{ht}</div>
           <a class="btn line-d" href="{li_url}" target="_blank" rel="noopener">{ic("linkedin")}نُشر أولًا على لينكدإن</a>
+          {extra_html(a["slug"])}
         </div>
         <aside class="art-side">
           <div class="side-card">
@@ -889,8 +938,7 @@ def articles_page():
     cards = ''
     for a in ARTICLES:
         tags_, text = _P[a['post']]; d = post_date(a['post'])
-        mins = max(1, round(len(text.split()) / 180))
-        rt = {1: 'قراءة دقيقة', 2: 'قراءة دقيقتين'}.get(mins, f'قراءة {mins} دقائق')
+        rt = read_time(a)
         cards += (f'<a class="al-card" href="{a["slug"]}.html"><span class="al-top"><span class="tag">{ic(TAG_ICON.get(tags_[0], "lightbulb"))}{cats.get(tags_[0], "")}</span>'
                   f'<time datetime="{d.isoformat()}">{d.day} {AR_MONTHS[d.month - 1]} {d.year}</time></span>'
                   f'<h2>{bidi(a["title"])}</h2><p>{bidi(a["desc"])}</p><span class="al-go">{rt}<span>اقرأ المقال{ic("arrow-left")}</span></span></a>')

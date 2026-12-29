@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>معدل العائد الداخلي IRR: هل الربح الأعلى هو الأفضل؟</title>
-<meta name="description" content="ما هو معدل العائد الداخلي IRR، ولماذا يهم توقيت التدفقات النقدية عند المقارنة بين الفرص الاستثمارية؟ شرح مبسط بمثال من عثمان التميمي.">
+<title>معدل العائد الداخلي IRR: معناه وطريقة حسابه بمثال</title>
+<meta name="description" content="ما معنى معدل العائد الداخلي IRR؟ طريقة حسابه في Excel خطوة بخطوة، والفرق بينه وبين ROI وNPV، ومتى يخدعك عند المقارنة بين فرصتين.">
 <meta name="author" content="عثمان التميمي">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta property="og:site_name" content="عثمان التميمي">
 <meta property="og:title" content="معدل العائد الداخلي IRR: هل الربح الأعلى هو الاستثمار الأفضل؟">
-<meta property="og:description" content="ما هو معدل العائد الداخلي IRR، ولماذا يهم توقيت التدفقات النقدية عند المقارنة بين الفرص الاستثمارية؟ شرح مبسط بمثال من عثمان التميمي.">
+<meta property="og:description" content="ما معنى معدل العائد الداخلي IRR؟ طريقة حسابه في Excel خطوة بخطوة، والفرق بينه وبين ROI وNPV، ومتى يخدعك عند المقارنة بين فرصتين.">
 <meta property="og:locale" content="ar_SA">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-11-18">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="عثمان التميمي، مستشار تطوير الأعمال والامتياز التجاري في الرياض">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="معدل العائد الداخلي IRR: هل الربح الأعلى هو الاستثمار الأفضل؟">
-<meta name="twitter:description" content="ما هو معدل العائد الداخلي IRR، ولماذا يهم توقيت التدفقات النقدية عند المقارنة بين الفرص الاستثمارية؟ شرح مبسط بمثال من عثمان التميمي.">
+<meta name="twitter:description" content="ما معنى معدل العائد الداخلي IRR؟ طريقة حسابه في Excel خطوة بخطوة، والفرق بينه وبين ROI وNPV، ومتى يخدعك عند المقارنة بين فرصتين.">
 <meta name="twitter:image" content="https://othman-altamimi.com/assets/og-image.jpg">
 <meta name="theme-color" content="#0e4c50">
 <link rel="canonical" href="https://othman-altamimi.com/insights-irr.html">
@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://othman-altamimi.com/insights-irr.html#article", "headline": "معدل العائد الداخلي IRR: هل الربح الأعلى هو الاستثمار الأفضل؟", "description": "ما هو معدل العائد الداخلي IRR، ولماذا يهم توقيت التدفقات النقدية عند المقارنة بين الفرص الاستثمارية؟ شرح مبسط بمثال من عثمان التميمي.", "inLanguage": "ar", "datePublished": "2026-11-18", "dateModified": "2026-12-16", "url": "https://othman-altamimi.com/insights-irr.html", "mainEntityOfPage": "https://othman-altamimi.com/insights-irr.html", "image": "https://othman-altamimi.com/assets/og-image.jpg", "wordCount": 213, "keywords": ["Investment", "IRR", "Finance", "InvestmentAnalysis", "تطوير الأعمال", "الاستثمار"], "author": {"@id": "https://othman-altamimi.com/#othman"}, "publisher": {"@id": "https://othman-altamimi.com/#othman"}, "isPartOf": {"@id": "https://othman-altamimi.com/#website"}, "sameAs": "https://www.linkedin.com/feed/update/urn:li:share:7528823895882338304/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://othman-altamimi.com/ar.html"}, {"@type": "ListItem", "position": 2, "name": "المقالات", "item": "https://othman-altamimi.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "معدل العائد الداخلي IRR: هل الربح الأعلى هو الاستثمار الأفضل؟", "item": "https://othman-altamimi.com/insights-irr.html"}]}, {"@type": "Person", "@id": "https://othman-altamimi.com/#othman", "name": "Othman Altamimi", "alternateName": "عثمان التميمي", "url": "https://othman-altamimi.com/", "jobTitle": "Business Development & Franchise Brand Manager", "sameAs": ["https://www.linkedin.com/in/othman-altamimi-1358871b8/"]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://othman-altamimi.com/insights-irr.html#article", "headline": "معدل العائد الداخلي IRR: هل الربح الأعلى هو الاستثمار الأفضل؟", "description": "ما معنى معدل العائد الداخلي IRR؟ طريقة حسابه في Excel خطوة بخطوة، والفرق بينه وبين ROI وNPV، ومتى يخدعك عند المقارنة بين فرصتين.", "inLanguage": "ar", "datePublished": "2026-11-18", "dateModified": "2026-12-30", "url": "https://othman-altamimi.com/insights-irr.html", "mainEntityOfPage": "https://othman-altamimi.com/insights-irr.html", "image": "https://othman-altamimi.com/assets/og-image.jpg", "wordCount": 600, "keywords": ["Investment", "IRR", "Finance", "InvestmentAnalysis", "تطوير الأعمال", "الاستثمار"], "author": {"@id": "https://othman-altamimi.com/#othman"}, "publisher": {"@id": "https://othman-altamimi.com/#othman"}, "isPartOf": {"@id": "https://othman-altamimi.com/#website"}, "sameAs": "https://www.linkedin.com/feed/update/urn:li:share:7528823895882338304/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://othman-altamimi.com/ar.html"}, {"@type": "ListItem", "position": 2, "name": "المقالات", "item": "https://othman-altamimi.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "معدل العائد الداخلي IRR: هل الربح الأعلى هو الاستثمار الأفضل؟", "item": "https://othman-altamimi.com/insights-irr.html"}]}, {"@type": "Person", "@id": "https://othman-altamimi.com/#othman", "name": "Othman Altamimi", "alternateName": "عثمان التميمي", "url": "https://othman-altamimi.com/", "jobTitle": "Business Development & Franchise Brand Manager", "sameAs": ["https://www.linkedin.com/in/othman-altamimi-1358871b8/"]}, {"@type": "FAQPage", "@id": "https://othman-altamimi.com/insights-irr.html#qa", "inLanguage": "ar", "isPartOf": {"@id": "https://othman-altamimi.com/insights-irr.html#article"}, "mainEntity": [{"@type": "Question", "name": "ما الفرق بين IRR وROI؟", "acceptedAnswer": {"@type": "Answer", "text": "العائد على الاستثمار (ROI) يقيس إجمالي الربح نسبةً إلى المبلغ المستثمر ولا يحسب المدة. أما IRR فيحسب المدة ويعطيك نسبة سنوية. في المثال السابق ROI للفرصتين 30%، أما IRR فهو 30% للأولى و9.1% للثانية."}}, {"@type": "Question", "name": "ما الفرق بين IRR وNPV؟", "acceptedAnswer": {"@type": "Answer", "text": "IRR نسبة مئوية، وNPV مبلغ بالريال. وIRR هو معدل الخصم الذي يصير عنده NPV صفرًا."}}, {"@type": "Question", "name": "هل يكون IRR سالبًا؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، إن كان مجموع ما استرددته أقل مما دفعته."}}]}]}</script>
 <style>
 :root{
   --page:#239298; --dark:#0e4c50; --dark2:#16656a; --deep:#0a3d40;
@@ -394,6 +394,30 @@ dialog.reader::backdrop{background:rgba(6,43,46,.6);backdrop-filter:blur(4px)}
 .art-tags span{font-size:13px;font-weight:700;color:var(--dark2);background:var(--tint);padding:5px 10px;border-radius:8px;direction:ltr;unicode-bidi:isolate}
 .btn.line-d{border:1.5px solid var(--lineL);color:var(--ink)}
 .btn.line-d:hover{background:var(--tint)}
+.x-jump{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:20px;padding:0 16px;border-radius:12px;background:#fff;color:var(--ink);font-size:15px;font-weight:700;transition:background .25s}
+.x-jump:hover{background:var(--accent)}
+.x-jump .i{width:18px;height:18px}
+.art-x{padding:0;margin-top:56px;scroll-margin-top:88px}
+.x-head{padding:30px;border-radius:24px;background:var(--dark);color:#fff;margin-bottom:34px}
+.x-lab{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:14px;font-weight:700}
+.x-lab .i{width:18px;height:18px}
+.x-head h2{font-size:28px;margin:10px 0 8px;text-wrap:balance}
+.x-head p{color:var(--muted);font-size:16.5px}
+.x-toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.x-toc a{display:inline-flex;align-items:center;min-height:40px;padding:4px 14px;border-radius:10px;background:rgba(255,255,255,.12);font-size:14px;font-weight:700;transition:background .25s,color .25s}
+.x-toc a:hover{background:#fff;color:var(--ink)}
+.art-x .a-h{scroll-margin-top:88px}
+.a-tb{width:100%;border-collapse:separate;border-spacing:0;margin:4px 0 26px;border:1px solid var(--lineL);border-radius:18px;overflow:hidden;font-size:16px;line-height:1.7}
+.a-tb th,.a-tb td{padding:13px 16px;text-align:start;vertical-align:top}
+.a-tb thead>tr>*{background:var(--dark);color:#fff;font-weight:700}
+.a-tb tbody th{font-weight:700;color:var(--ink);background:var(--tint)}
+.a-tb tbody tr+tr>*{border-top:1px solid var(--lineL)}
+.a-tb tbody tr:last-child>*{font-weight:700;color:var(--ink)}
+.a-tb.w tbody tr:last-child>td{font-weight:400;color:inherit}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:#fff;border:1px solid var(--lineL);border-radius:6px;padding:1px 6px;direction:ltr}
+.art-x .qa summary h4{font-size:17.5px;line-height:1.55;font-weight:800}
+.x-rel{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:26px}
+.x-note{margin-top:18px;font-size:14px;color:var(--ink2)}
 .art-side{position:sticky;top:96px}
 .side-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:26px 22px;border-radius:24px;background:var(--tint)}
 .side-card img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:top;background:var(--dark);margin-bottom:6px}
@@ -557,6 +581,20 @@ body.show-cta .fab{opacity:1;transform:none;pointer-events:auto}
   .a-take,.art-text .a-end{padding:20px 22px}
   .a-take p,.art-text .a-end{font-size:17px}
   .art-side{position:static}
+  .x-head{padding:22px 18px;border-radius:20px}
+  .x-head h2{font-size:22px}
+  .x-head p{font-size:15.5px}
+  .a-tb{font-size:15px;border:0;border-radius:0}
+  .a-tb thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .a-tb,.a-tb tbody,.a-tb tr,.a-tb tbody th,.a-tb td{display:block}
+  .a-tb tbody tr{border:1px solid var(--lineL);border-radius:16px;overflow:hidden;margin-bottom:10px}
+  .a-tb tbody tr+tr>*{border-top:0}
+  .a-tb tbody th{padding:10px 14px}
+  .a-tb tbody td{display:flex;justify-content:space-between;gap:16px;padding:9px 14px;text-align:end}
+  .a-tb tbody td::before{content:attr(data-l);color:var(--ink2);font-weight:400;flex:none;text-align:start}
+  .a-tb.w tbody td{display:block;text-align:start}
+  .a-tb.w tbody td::before{display:block;font-size:13px;font-weight:700;color:var(--dark2)}
+  .art-x .qa summary h4{font-size:16px}
   .art-more{margin-top:48px}
   .art-rels{grid-template-columns:1fr}
   .art-rel{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center}
@@ -654,8 +692,9 @@ body.show-cta .fab{opacity:1;transform:none;pointer-events:auto}
           <h1>معدل العائد الداخلي IRR: هل الربح الأعلى هو الاستثمار الأفضل؟</h1>
           <div class="art-meta">
             <picture><source type="image/webp" srcset="assets/othman.webp"><img src="assets/othman.png" alt="" width="487" height="647"></picture>
-            <div><b>عثمان التميمي</b><span><time datetime="2026-11-18">18 نوفمبر 2026</time> · قراءة دقيقة</span></div>
+            <div><b>عثمان التميمي</b><span><time datetime="2026-11-18">18 نوفمبر 2026</time> · قراءة 3 دقائق</span></div>
           </div>
+          <a class="x-jump" href="#explain"><svg class="i" aria-hidden="true"><use href="#i-book-open"/></svg>انتقل إلى الشرح الموسّع</a>
         </div>
       </div>
     </header>
@@ -665,6 +704,7 @@ body.show-cta .fab{opacity:1;transform:none;pointer-events:auto}
           <div class="art-text"><p class="a-lead">📊 هل الاستثمار الذي يحقق ربحًا أعلى هو دائمًا الاستثمار الأفضل؟</p><p>في عالم الاستثمار، هناك مصطلح مهم قد يغيّر طريقة تقييمك للفرص الاستثمارية:</p><p>IRR – Internal Rate of Return<br>معدل العائد الداخلي.</p><p>ببساطة، هو معدل العائد السنوي الذي يجعل القيمة الحالية للتدفقات النقدية الداخلة مساوية للقيمة الحالية للتدفقات النقدية الخارجة، أو بمعنى آخر: يجعل صافي القيمة الحالية (NPV) مساويًا للصفر.</p><h2 class="a-h">لكن لماذا يعتبر مهمًا؟</h2><p>لأنه لا ينظر فقط إلى مقدار الربح، بل يأخذ في الاعتبار توقيت التدفقات النقدية.</p><h2 class="a-h">خلّنا نأخذ مثالًا:</h2><p>لديك فرصتان استثماريتان، وكلتاهما تتطلب استثمار 100,000 ريال:</p><ul class="a-ul"><li><b>الفرصة الأولى:</b> <span>استرداد 130,000 ريال بعد سنة واحدة.</span></li><li><b>الفرصة الثانية:</b> <span>استرداد 130,000 ريال بعد ثلاث سنوات.</span></li></ul><p>في الحالتين الربح 30,000 ريال، لكن العائد السنوي مختلف تمامًا بسبب اختلاف مدة الاستثمار.</p><p>وهنا تظهر أهمية IRR في المقارنة بين الفرص.</p><h2 class="a-h">أين نستخدمه؟</h2><ul class="a-ul a-chips"><li><span>تقييم المشاريع الاستثمارية.</span></li><li><span>مقارنة فرص التوسع.</span></li><li><span>دراسة الاستثمارات العقارية.</span></li><li><span>تقييم قرارات الاستحواذ.</span></li><li><span>تحليل جدوى المشاريع طويلة الأجل.</span></li></ul><h2 class="a-h">لكن هناك نقطة مهمة:</h2><p>IRR ليس المعيار الوحيد لاتخاذ القرار؛ فقد يعطي انطباعًا مضللًا عند اختلاف حجم الاستثمارات أو التدفقات النقدية، كما أن النتائج تعتمد على توقيت التدفقات النقدية وافتراضات إعادة استثمارها.</p><div class="a-take"><b>الخلاصة:</b><h2 class="a-h">لا تسأل فقط: كم سأربح من الاستثمار؟</h2><h2 class="a-h">اسأل أيضًا: كم سيستغرق تحقيق هذا العائد؟</h2><p>لأن الوقت جزء أساسي من معادلة الاستثمار.</p></div></div>
           <div class="art-tags"><span>#Investment</span><span>#IRR</span><span>#Finance</span><span>#InvestmentAnalysis</span><span>#تطوير_الأعمال</span><span>#الاستثمار</span></div>
           <a class="btn line-d" href="https://www.linkedin.com/feed/update/urn:li:share:7528823895882338304/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-linkedin"/></svg>نُشر أولًا على لينكدإن</a>
+          <section class="art-x" id="explain" aria-labelledby="xh"><div class="x-head"><span class="x-lab"><svg class="i" aria-hidden="true"><use href="#i-book-open"/></svg>شرح موسّع</span><h2 id="xh">افهمها أكثر، بالأمثلة والأرقام</h2><p>معنى معدل العائد الداخلي، وطريقة حسابه في Excel، ومتى يخدعك.</p><nav class="x-toc" aria-label="محتويات الشرح"><a href="#meaning">ما معنى IRR؟</a><a href="#example">حل المثال السابق بالأرقام</a><a href="#excel">كيف تحسب IRR في Excel؟</a><a href="#good">كم يكون معدل العائد الجيد؟</a><a href="#npv">متى يخدعك IRR؟</a><a href="#qa">أسئلة شائعة</a></nav></div><div class="art-text"><h3 class="a-h" id="meaning">ما معنى IRR؟</h3><p>IRR اختصار Internal Rate of Return، وبالعربية: معدل العائد الداخلي. هو نسبة العائد السنوية التي يتعادل عندها ما دفعته في الاستثمار مع ما يعود إليك منه، بعد حساب أثر الزمن. وكلما زادت النسبة وقصرت المدة، كان المال يعمل بكفاءة أعلى.</p><h3 class="a-h" id="example">حل المثال السابق بالأرقام</h3><p>الفرصتان في المثال تربحان 30,000 ريال، لكن الزمن يفرّق بينهما:</p><table class="a-tb"><thead><tr><td></td><th scope="col">الفرصة الأولى</th><th scope="col">الفرصة الثانية</th></tr></thead><tbody><tr><th scope="row">المبلغ المستثمر</th><td data-l="الفرصة الأولى">100,000 ريال</td><td data-l="الفرصة الثانية">100,000 ريال</td></tr><tr><th scope="row">المبلغ المسترد</th><td data-l="الفرصة الأولى">130,000 ريال</td><td data-l="الفرصة الثانية">130,000 ريال</td></tr><tr><th scope="row">المدة</th><td data-l="الفرصة الأولى">سنة</td><td data-l="الفرصة الثانية">3 سنوات</td></tr><tr><th scope="row">إجمالي الربح</th><td data-l="الفرصة الأولى">30%</td><td data-l="الفرصة الثانية">30%</td></tr><tr><th scope="row">معدل العائد الداخلي</th><td data-l="الفرصة الأولى">30%</td><td data-l="الفرصة الثانية">9.1% تقريبًا</td></tr></tbody></table><p>الربح واحد، والعائد السنوي في الأولى أكثر من ثلاثة أضعاف الثانية.</p><h3 class="a-h" id="excel">كيف تحسب IRR في Excel؟</h3><p>لنفترض مشروعًا يكلّف 100,000 ريال ويعيد 40,000 ريال في نهاية كل سنة، ثلاث سنوات:</p><ol class="a-ol"><li><span>اكتب المبلغ المستثمر بإشارة سالبة في الخلية A1، هكذا: <bdi class="code">-100000</bdi></span></li><li><span>اكتب 40000 في كل من الخلايا A2 وA3 وA4</span></li><li><span>اكتب المعادلة: <bdi class="code">=IRR(A1:A4)</bdi></span></li></ol><p>النتيجة 9.7% تقريبًا. وإن كانت الدفعات في تواريخ غير منتظمة، فاستعمل الدالة XIRR لأنها تحسب بالتاريخ الفعلي لكل دفعة.</p><h3 class="a-h" id="good">كم يكون معدل العائد الجيد؟</h3><p>لا توجد نسبة تصلح لكل المشاريع. قارن المعدل بتكلفة رأس المال، أي ما يكلّفك تمويل المشروع أو ما تكسبه من بديل بالمخاطرة نفسها:</p><ul class="a-ul"><li><b>أعلى من تكلفة رأس المال:</b> <span>المشروع يضيف قيمة، ويستحق الدراسة.</span></li><li><b>يساويها:</b> <span>المشروع يغطي تكلفته ولا يزيد.</span></li><li><b>أقل منها:</b> <span>مالك أولى به البديل.</span></li></ul><h3 class="a-h" id="npv">متى يخدعك IRR؟</h3><p>أشهر الحالات اختلاف حجم المشروعين. في الجدول مشروعان مدة كل منهما سنة، وتكلفة رأس المال 10%:</p><table class="a-tb"><thead><tr><td></td><th scope="col">مشروع صغير</th><th scope="col">مشروع كبير</th></tr></thead><tbody><tr><th scope="row">المبلغ المستثمر</th><td data-l="مشروع صغير">100,000 ريال</td><td data-l="مشروع كبير">1,000,000 ريال</td></tr><tr><th scope="row">المبلغ المسترد</th><td data-l="مشروع صغير">150,000 ريال</td><td data-l="مشروع كبير">1,300,000 ريال</td></tr><tr><th scope="row">معدل العائد الداخلي</th><td data-l="مشروع صغير">50%</td><td data-l="مشروع كبير">30%</td></tr><tr><th scope="row">صافي القيمة الحالية</th><td data-l="مشروع صغير">36,364 ريالًا</td><td data-l="مشروع كبير">181,818 ريالًا</td></tr></tbody></table><p>المشروع الصغير أعلى نسبة، والكبير أكبر قيمة. لذلك اقرأ IRR مع صافي القيمة الحالية (NPV): الأول يخبرك بكفاءة المال، والثاني بمقدار ما يضيفه المشروع. وإن تعارضا ولم تقدر إلا على مشروع واحد، فالأرجح ما كان صافي قيمته أعلى.</p><h3 class="a-h" id="qa">أسئلة شائعة</h3></div><div class="qa"><details><summary><h4>ما الفرق بين IRR وROI؟</h4><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>العائد على الاستثمار (ROI) يقيس إجمالي الربح نسبةً إلى المبلغ المستثمر ولا يحسب المدة. أما IRR فيحسب المدة ويعطيك نسبة سنوية. في المثال السابق ROI للفرصتين 30%، أما IRR فهو 30% للأولى و9.1% للثانية.</p></details><details><summary><h4>ما الفرق بين IRR وNPV؟</h4><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>IRR نسبة مئوية، وNPV مبلغ بالريال. وIRR هو معدل الخصم الذي يصير عنده NPV صفرًا.</p></details><details><summary><h4>هل يكون IRR سالبًا؟</h4><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>نعم، إن كان مجموع ما استرددته أقل مما دفعته.</p></details></div><div class="x-rel"><a class="more" href="insights-valuation.html">كيف تُقدَّر قيمة الشركة؟<svg class="i flip" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a class="more" href="insights-due-diligence.html">ماذا تفحص قبل أن تستثمر؟<svg class="i flip" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div><p class="x-note">الأمثلة والأرقام في هذا الشرح افتراضية للتوضيح، وليست نصيحة استثمارية.</p></section>
         </div>
         <aside class="art-side">
           <div class="side-card">
